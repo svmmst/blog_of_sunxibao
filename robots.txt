@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Sitemap: https://740808.xyz/sitemap.xml
+Sitemap: https://740808.xyz/sitemap.txt
+Sitemap: https://740808.xyz/feed.xml

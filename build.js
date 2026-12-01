@@ -153,7 +153,7 @@ function build() {
           <span>${category}</span>
         </div>
         <h3 class="essay-title">
-          <a href="/posts/${slug}.html" onclick="if(!event.ctrlKey && !event.metaKey){event.preventDefault(); openArticle(${idx});}">${m.title}</a>
+          <a href="/posts/${slug}" onclick="if(!event.ctrlKey && !event.metaKey){event.preventDefault(); openArticle(${idx});}">${m.title}</a>
         </h3>
         <p class="essay-excerpt">
           ${excerpt}
@@ -161,7 +161,7 @@ function build() {
         <div class="essay-footer">
           <span>阅读全文约 ${readTime} 分钟 · 字数 ${wordCount}</span>
           <div style="display: inline-flex; align-items: center; gap: 10px;">
-            <a href="/posts/${slug}.html" class="read-action-link" onclick="event.stopPropagation();" style="font-size: 0.85rem; color: var(--ink-light); text-decoration: none;" title="新标签页独立长卷阅读">单页 ↗</a>
+            <a href="/posts/${slug}" class="read-action-link" onclick="event.stopPropagation();" style="font-size: 0.85rem; color: var(--ink-light); text-decoration: none;" title="新标签页独立长卷阅读">单页 ↗</a>
             <span class="read-action-link" style="cursor: pointer;">展卷细读 →</span>
           </div>
         </div>
@@ -207,14 +207,14 @@ function build() {
     const readTime = m.read_time || Math.max(3, Math.ceil(wordCount / 280));
     const cleanExcerpt = sanitizeMetaText(m.excerpt || (post.paragraphs[0] ? post.paragraphs[0].slice(0, 140) : m.title));
     const contentHtml = renderPostContentHtml(post.paragraphs);
-    const canonicalUrl = `https://740808.xyz/posts/${slug}.html`;
+    const canonicalUrl = `https://740808.xyz/posts/${slug}`;
 
     // 上一篇 / 下一篇翻卷导航
     const prevPost = idx > 0 ? posts[idx - 1] : null;
     const nextPost = idx < posts.length - 1 ? posts[idx + 1] : null;
 
     const prevHtml = prevPost
-      ? `      <a href="/posts/${prevPost.meta.slug}.html" class="post-nav-item">
+      ? `      <a href="/posts/${prevPost.meta.slug}" class="post-nav-item">
         <span class="post-nav-label">← 翻阅前篇</span>
         <span class="post-nav-title">${prevPost.meta.title}</span>
       </a>`
@@ -224,7 +224,7 @@ function build() {
       </div>`;
 
     const nextHtml = nextPost
-      ? `      <a href="/posts/${nextPost.meta.slug}.html" class="post-nav-item" style="text-align: right;">
+      ? `      <a href="/posts/${nextPost.meta.slug}" class="post-nav-item" style="text-align: right;">
         <span class="post-nav-label">展读后卷 →</span>
         <span class="post-nav-title">${nextPost.meta.title}</span>
       </a>`
@@ -269,35 +269,78 @@ function build() {
     fs.copyFileSync(path.join(ROOT_DIR, 'privacy.html'), path.join(DIST_DIR, 'privacy.html'));
   }
 
-  // 8. 自动生成搜索引擎索引路标 (robots.txt)
-  const robotsTxt = `User-agent: *
-Allow: /
-Disallow: /api/
-Sitemap: https://740808.xyz/sitemap.xml
-`;
-  fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf-8');
-  fs.writeFileSync(path.join(ROOT_DIR, 'robots.txt'), robotsTxt, 'utf-8');
-
-  // 9. 自动生成完整站点地图 (sitemap.xml - 包含首页、关于页、隐私页与全部 15+ 篇独立文章单页)
+  // 8. 自动生成多格式站点地图体系 (Clean URLs - 彻底杜绝 307 重定向)
   const todayIso = new Date().toISOString().split('T')[0];
-  const sitemapUrls = [
-    `  <url>\n    <loc>https://740808.xyz/</loc>\n    <lastmod>${todayIso}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>`,
-    `  <url>\n    <loc>https://740808.xyz/about.html</loc>\n    <lastmod>${todayIso}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.9</priority>\n  </url>`
+  const cleanUrlsList = [
+    'https://740808.xyz/',
+    'https://740808.xyz/about',
+    ...posts.map(p => `https://740808.xyz/posts/${p.meta.slug}`),
+    'https://740808.xyz/privacy'
   ];
 
+  // 8.1 XML 站点地图 (sitemap.xml - 遵循 Sitemaps.org 规范，全部直连 HTTP 200 规范网址)
+  const sitemapXmlUrls = [
+    `  <url>\n    <loc>https://740808.xyz/</loc>\n    <lastmod>${todayIso}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>`,
+    `  <url>\n    <loc>https://740808.xyz/about</loc>\n    <lastmod>${todayIso}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.9</priority>\n  </url>`
+  ];
   posts.forEach(p => {
-    sitemapUrls.push(`  <url>\n    <loc>https://740808.xyz/posts/${p.meta.slug}.html</loc>\n    <lastmod>${todayIso}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`);
+    sitemapXmlUrls.push(`  <url>\n    <loc>https://740808.xyz/posts/${p.meta.slug}</loc>\n    <lastmod>${todayIso}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`);
   });
-
-  sitemapUrls.push(`  <url>\n    <loc>https://740808.xyz/privacy.html</loc>\n    <lastmod>${todayIso}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.5</priority>\n  </url>`);
+  sitemapXmlUrls.push(`  <url>\n    <loc>https://740808.xyz/privacy</loc>\n    <lastmod>${todayIso}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.5</priority>\n  </url>`);
 
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapUrls.join('\n')}
+${sitemapXmlUrls.join('\n')}
 </urlset>
 `;
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf-8');
   fs.writeFileSync(path.join(ROOT_DIR, 'sitemap.xml'), sitemapXml, 'utf-8');
+
+  // 8.2 纯文本站点地图 (sitemap.txt - Google 官方明确支持的极简纯文本格式，零解析报错)
+  const sitemapTxt = cleanUrlsList.join('\n') + '\n';
+  fs.writeFileSync(path.join(DIST_DIR, 'sitemap.txt'), sitemapTxt, 'utf-8');
+  fs.writeFileSync(path.join(ROOT_DIR, 'sitemap.txt'), sitemapTxt, 'utf-8');
+
+  // 8.3 RSS 2.0 聚合订阅源 (feed.xml - Google Search Console 原生支持的极速发现模式)
+  const rssItems = posts.map(p => {
+    const pubDate = new Date().toUTCString();
+    const cleanExcerpt = sanitizeMetaText(p.meta.excerpt || p.meta.title);
+    return `    <item>
+      <title><![CDATA[${p.meta.title}]]></title>
+      <link>https://740808.xyz/posts/${p.meta.slug}</link>
+      <guid isPermaLink="true">https://740808.xyz/posts/${p.meta.slug}</guid>
+      <description><![CDATA[${cleanExcerpt}]]></description>
+      <pubDate>${pubDate}</pubDate>
+      <category>${p.meta.category || '随笔'}</category>
+    </item>`;
+  }).join('\n');
+
+  const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>孙希宝的东篱草堂</title>
+    <link>https://740808.xyz/</link>
+    <description>三十载IT系统设计与架构咨询师，五十知天命于东篱草堂晴耕雨读、手作清茗。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+    <atom:link href="https://740808.xyz/feed.xml" rel="self" type="application/rss+xml" />
+${rssItems}
+  </channel>
+</rss>
+`;
+  fs.writeFileSync(path.join(DIST_DIR, 'feed.xml'), rssXml, 'utf-8');
+  fs.writeFileSync(path.join(ROOT_DIR, 'feed.xml'), rssXml, 'utf-8');
+
+  // 9. 自动生成搜索引擎索引路标 (robots.txt - 显式公布三套站点地图)
+  const robotsTxt = `User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: https://740808.xyz/sitemap.xml
+Sitemap: https://740808.xyz/sitemap.txt
+Sitemap: https://740808.xyz/feed.xml
+`;
+  fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf-8');
+  fs.writeFileSync(path.join(ROOT_DIR, 'robots.txt'), robotsTxt, 'utf-8');
 
   // 10. 自动生成 Google AdSense 授权发布商声明 (ads.txt)
   const adsTxt = `google.com, pub-1156870621287175, DIRECT, f08c47fec0942fa0\n`;
@@ -309,7 +352,10 @@ ${sitemapUrls.join('\n')}
   console.log(`   - 关于居士档案 (about.html)`);
   console.log(`   - 隐私合规声明 (privacy.html)`);
   console.log(`   - 独立长卷文章单页 ${posts.length} 篇 (/dist/posts/*.html)`);
-  console.log(`   - 完整搜索引擎索引路标 (sitemap.xml 共 ${sitemapUrls.length} 个独立 URL，robots.txt, ads.txt)`);
+  console.log(`   - XML 标准地图 (sitemap.xml 共 ${cleanUrlsList.length} 个无跳转 Direct 200 URL)`);
+  console.log(`   - TXT 纯文本地图 (sitemap.txt 共 ${cleanUrlsList.length} 行)`);
+  console.log(`   - RSS 2.0 聚合订阅源 (feed.xml 共 ${posts.length} 篇最新文章)`);
+  console.log(`   - 索引路标 (robots.txt) 及 AdSense 授权声明 (ads.txt)`);
 }
 
 build();
