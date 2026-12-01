@@ -1963,6 +1963,11 @@
         </svg>
         <span id="themeLabel">夜读书斋</span>
       </button>
+
+      <!-- 关于居士生平与草堂档案 -->
+      <a href="/about.html" class="tool-btn" style="text-decoration: none;" title="孙希宝三十年工程履历与草堂缘起">
+        <span>关于居士</span>
+      </a>
     </div>
   </header>
 
@@ -2105,272 +2110,347 @@
 
     <div class="essays-grid">
       <!-- 文章卡片 1 -->
-      <article class="essay-card" onclick="openArticle(0)">
+      <article class="essay-card">
         <div class="essay-meta-row">
           <span class="essay-term-tag">小雪初候</span>
           <span>丙午年十月</span>
           <span>·</span>
           <span>晴耕雨读</span>
         </div>
-        <h3 class="essay-title">浪潮之巅见真章：从IBM“零号客户”谈企业级AI落地的七大长远考量</h3>
-        <p class="essay-excerpt">
+        <h3 class="essay-title">
+          <a href="/posts/ibm-enterprise-ai-solution.html" onclick="if(!event.ctrlKey && !event.metaKey){event.preventDefault(); openArticle(0);}">浪潮之巅见真章：从IBM“零号客户”谈企业级AI落地的七大长远考量</a>
+        </h3>
+        <p class="essay-excerpt" onclick="openArticle(0)">
           工业界言及AI，多逐浮华喧嚣，竞于参数之巨与演示之巧。然企业级IT犹如万钧巨轮，差之毫厘，失之千里。蓝色巨人IBM向以‘零号客户（Client Zero）’自居，先于自家数十万众之复杂肌体内千锤百炼，方推诸天下。今日试倚草堂寒窗，以三十年系统架构与咨询之冷眼，细剖企业拥抱AI时代不可回避的七大根本考量，立柱定梁，方免后日系统拓展之大乱……
         </p>
         <div class="essay-footer">
           <span>阅读全文约 18 分钟 · 字数 5200</span>
-          <span class="read-action-link">展卷细读 →</span>
+          <div style="display: inline-flex; align-items: center; gap: 10px;">
+            <a href="/posts/ibm-enterprise-ai-solution.html" class="read-action-link" style="font-size: 0.85rem; color: var(--ink-light); text-decoration: none;" title="新标签页独立长卷阅读">单页 ↗</a>
+            <span class="read-action-link" onclick="openArticle(0)" style="cursor: pointer;">展卷细读 →</span>
+          </div>
         </div>
       </article>
 
       <!-- 文章卡片 2 -->
-      <article class="essay-card" onclick="openArticle(1)">
+      <article class="essay-card">
         <div class="essay-meta-row">
           <span class="essay-term-tag">小雪时节</span>
           <span>丙午年十月</span>
           <span>·</span>
           <span>南山随笔</span>
         </div>
-        <h3 class="essay-title">鹏城盛会寄感怀：欣见大国元首同框，祈愿寰宇和睦天下安澜</h3>
-        <p class="essay-excerpt">
+        <h3 class="essay-title">
+          <a href="/posts/shenzhen-apec-ganhuai.html" onclick="if(!event.ctrlKey && !event.metaKey){event.preventDefault(); openArticle(1);}">鹏城盛会寄感怀：欣见大国元首同框，祈愿寰宇和睦天下安澜</a>
+        </h3>
+        <p class="essay-excerpt" onclick="openArticle(1)">
           岁次丙午初冬，欣闻亚太经合组织第三十三次领导人非正式会议在深圳圆满召开。更令世人瞩目与振奋者，莫过于中美俄三国元首几十年来首次在鹏城实现历史性会晤同框。作为一个僻处海滨草堂的普通人，抚今追昔，心潮澎湃。衷心期盼大国以此为契机，增进互信，减少战端，互促共荣，愿寰宇安澜，岁岁和平……
         </p>
         <div class="essay-footer">
           <span>阅读全文约 4 分钟 · 字数 820</span>
-          <span class="read-action-link">展卷细读 →</span>
+          <div style="display: inline-flex; align-items: center; gap: 10px;">
+            <a href="/posts/shenzhen-apec-ganhuai.html" class="read-action-link" style="font-size: 0.85rem; color: var(--ink-light); text-decoration: none;" title="新标签页独立长卷阅读">单页 ↗</a>
+            <span class="read-action-link" onclick="openArticle(1)" style="cursor: pointer;">展卷细读 →</span>
+          </div>
         </div>
       </article>
 
       <!-- 文章卡片 3 -->
-      <article class="essay-card" onclick="openArticle(2)">
+      <article class="essay-card">
         <div class="essay-meta-row">
           <span class="essay-term-tag">立冬时节</span>
           <span>丙午年十月</span>
           <span>·</span>
           <span>南山随笔</span>
         </div>
-        <h3 class="essay-title">居停黄岛十五载：走遍天涯海角，此心最安唐岛湾</h3>
-        <p class="essay-excerpt">
+        <h3 class="essay-title">
+          <a href="/posts/tangdaowan-shiwunian.html" onclick="if(!event.ctrlKey && !event.metaKey){event.preventDefault(); openArticle(2);}">居停黄岛十五载：走遍天涯海角，此心最安唐岛湾</a>
+        </h3>
+        <p class="essay-excerpt" onclick="openArticle(2)">
           岁月不居，落脚黄岛倏忽已度十五载春秋，昔日海滨小城亦已蜕变为国家级西海岸新区。半生行色匆匆，因公因学足迹遍踏大江南北，走遍天涯海角。然而阅尽万水千山之后，心中最深眷恋、最教身心安顿者，终究是家门前这一泓温柔恬静的唐岛湾。立冬初晴，红枫胜火，芦花如雪，木亭风车相映成画，天地浩渺间，得人间最从容之大美……
         </p>
         <div class="essay-footer">
           <span>阅读全文约 5 分钟 · 字数 1080</span>
-          <span class="read-action-link">展卷细读 →</span>
+          <div style="display: inline-flex; align-items: center; gap: 10px;">
+            <a href="/posts/tangdaowan-shiwunian.html" class="read-action-link" style="font-size: 0.85rem; color: var(--ink-light); text-decoration: none;" title="新标签页独立长卷阅读">单页 ↗</a>
+            <span class="read-action-link" onclick="openArticle(2)" style="cursor: pointer;">展卷细读 →</span>
+          </div>
         </div>
       </article>
 
       <!-- 文章卡片 4 -->
-      <article class="essay-card" onclick="openArticle(3)">
+      <article class="essay-card">
         <div class="essay-meta-row">
           <span class="essay-term-tag">立冬时节</span>
           <span>丙午年十月</span>
           <span>·</span>
           <span>草木生灵</span>
         </div>
-        <h3 class="essay-title">初冬独步张家楼：画家村里寻野趣，千亩枫林赏霜红</h3>
-        <p class="essay-excerpt">
+        <h3 class="essay-title">
+          <a href="/posts/zhangjialou-fenglin.html" onclick="if(!event.ctrlKey && !event.metaKey){event.preventDefault(); openArticle(3);}">初冬独步张家楼：画家村里寻野趣，千亩枫林赏霜红</a>
+        </h3>
+        <p class="essay-excerpt" onclick="openArticle(3)">
           初冬午后，长空如洗。余一人驱车独往西海岸新区张家楼，寻访素负盛名之达尼画家村。漫步千亩枫林，初霜洗尽铅华，漫天红枫如烈火燃空、似朝霞铺地。走走停停，抚白框雕像而体味艺韵，踏林荫田垄而沐浴斜晖。一人独行，天地空阔，得初冬至浓一抹画意……
         </p>
         <div class="essay-footer">
           <span>阅读全文约 4 分钟 · 字数 860</span>
-          <span class="read-action-link">展卷细读 →</span>
+          <div style="display: inline-flex; align-items: center; gap: 10px;">
+            <a href="/posts/zhangjialou-fenglin.html" class="read-action-link" style="font-size: 0.85rem; color: var(--ink-light); text-decoration: none;" title="新标签页独立长卷阅读">单页 ↗</a>
+            <span class="read-action-link" onclick="openArticle(3)" style="cursor: pointer;">展卷细读 →</span>
+          </div>
         </div>
       </article>
 
       <!-- 文章卡片 5 -->
-      <article class="essay-card" onclick="openArticle(4)">
+      <article class="essay-card">
         <div class="essay-meta-row">
           <span class="essay-term-tag">立冬时节</span>
           <span>丙午年十月</span>
           <span>·</span>
           <span>南山随笔</span>
         </div>
-        <h3 class="essay-title">沪上秋假漫记：故地重寻、亲情慰藉与申城烟火</h3>
-        <p class="essay-excerpt">
+        <h3 class="essay-title">
+          <a href="/posts/shenjiang-qiujia.html" onclick="if(!event.ctrlKey && !event.metaKey){event.preventDefault(); openArticle(4);}">沪上秋假漫记：故地重寻、亲情慰藉与申城烟火</a>
+        </h3>
+        <p class="essay-excerpt" onclick="openArticle(4)">
           趁青岛秋假之期，一家三口南下抵沪。五日行囊，既有妻儿徜徉迪士尼与科技馆之欢跃，亦有余独步界龙水网与世纪公园之清幽；同游外滩、南京路与豫园城隍庙，品1559本帮松鼠鱼之酥酸适口；更专程省视九十四龄姨奶奶，见期颐慈颜血脉情笃。夜登北外滩，携子指点东方明珠赤华，重访提篮桥廿四载旧迹。一动一静，人间温存，尽入画图……
         </p>
         <div class="essay-footer">
           <span>阅读全文约 12 分钟 · 字数 3180</span>
-          <span class="read-action-link">展卷细读 →</span>
+          <div style="display: inline-flex; align-items: center; gap: 10px;">
+            <a href="/posts/shenjiang-qiujia.html" class="read-action-link" style="font-size: 0.85rem; color: var(--ink-light); text-decoration: none;" title="新标签页独立长卷阅读">单页 ↗</a>
+            <span class="read-action-link" onclick="openArticle(4)" style="cursor: pointer;">展卷细读 →</span>
+          </div>
         </div>
       </article>
 
       <!-- 文章卡片 6 -->
-      <article class="essay-card" onclick="openArticle(5)">
+      <article class="essay-card">
         <div class="essay-meta-row">
           <span class="essay-term-tag">立冬初度</span>
           <span>丙午年九月</span>
           <span>·</span>
           <span>岁晚回望</span>
         </div>
-        <h3 class="essay-title">申江旧迹廿四载：重访提篮桥客次处，忆浪潮中海岁月</h3>
-        <p class="essay-excerpt">
+        <h3 class="essay-title">
+          <a href="/posts/tilanqiao-chongfang.html" onclick="if(!event.ctrlKey && !event.metaKey){event.preventDefault(); openArticle(5);}">申江旧迹廿四载：重访提篮桥客次处，忆浪潮中海岁月</a>
+        </h3>
+        <p class="essay-excerpt" onclick="openArticle(5)">
           廿四年前客次申城，受浪潮派遣驻东大名路700号中国海运集团研析资金管理系统。红楼高峙，日夜攻坚；提篮桥畔转角三层小楼，则是朝暮栖迟的客舍。晚饭后常与宋君信步至公平路渡口，花五毛钱乘轮渡过江，绕东方明珠漫步一周，江风拂面，意气风发。今朝立冬细雨重访，两处故地相顾无言，唯涛声依旧，感念平生……
         </p>
         <div class="essay-footer">
           <span>阅读全文约 10 分钟 · 字数 2680</span>
-          <span class="read-action-link">展卷细读 →</span>
+          <div style="display: inline-flex; align-items: center; gap: 10px;">
+            <a href="/posts/tilanqiao-chongfang.html" class="read-action-link" style="font-size: 0.85rem; color: var(--ink-light); text-decoration: none;" title="新标签页独立长卷阅读">单页 ↗</a>
+            <span class="read-action-link" onclick="openArticle(5)" style="cursor: pointer;">展卷细读 →</span>
+          </div>
         </div>
       </article>
 
       <!-- 文章卡片 7 -->
-      <article class="essay-card" onclick="openArticle(6)">
+      <article class="essay-card">
         <div class="essay-meta-row">
           <span class="essay-term-tag">霜降三候</span>
           <span>丙午年九月</span>
           <span>·</span>
           <span>岁晚回望</span>
         </div>
-        <h3 class="essay-title">一瓣白馍见慈深：追怀祖父孙公讳兰亭</h3>
-        <p class="essay-excerpt">
+        <h3 class="essay-title">
+          <a href="/posts/zhaihuai-zufu.html" onclick="if(!event.ctrlKey && !event.metaKey){event.preventDefault(); openArticle(6);}">一瓣白馍见慈深：追怀祖父孙公讳兰亭</a>
+        </h3>
+        <p class="essay-excerpt" onclick="openArticle(6)">
           凝视一九九三年深秋八达岭前长城小照，祖父一身深蓝中山装，身姿挺拔，目光从容。他早年毕业于山东财政学校（后并入山东科技大学），乃当年难得之大才，一生沉潜工厂，与奶奶含辛茹苦哺育六男二女。最刻骨难忘者，乃黄昏门前，祖父自车兜掏出一只自单位午餐舍不得吃、省下的白面馒头，均分四瓣与孙辈分食。粗粮岁月里的那一口甘甜，温存了整个人生……
         </p>
         <div class="essay-footer">
           <span>阅读全文约 8 分钟 · 字数 2150</span>
-          <span class="read-action-link">展卷细读 →</span>
+          <div style="display: inline-flex; align-items: center; gap: 10px;">
+            <a href="/posts/zhaihuai-zufu.html" class="read-action-link" style="font-size: 0.85rem; color: var(--ink-light); text-decoration: none;" title="新标签页独立长卷阅读">单页 ↗</a>
+            <span class="read-action-link" onclick="openArticle(6)" style="cursor: pointer;">展卷细读 →</span>
+          </div>
         </div>
       </article>
 
       <!-- 文章卡片 8 -->
-      <article class="essay-card" onclick="openArticle(7)">
+      <article class="essay-card">
         <div class="essay-meta-row">
           <span class="essay-term-tag">暮秋清霜</span>
           <span>丙午年九月</span>
           <span>·</span>
           <span>南山随笔</span>
         </div>
-        <h3 class="essay-title">沪滨秋假漫记：游界龙村水网，寻梦幻之境东界</h3>
-        <p class="essay-excerpt">
+        <h3 class="essay-title">
+          <a href="/posts/jielongcun-manxing.html" onclick="if(!event.ctrlKey && !event.metaKey){event.preventDefault(); openArticle(7);}">沪滨秋假漫记：游界龙村水网，寻梦幻之境东界</a>
+        </h3>
+        <p class="essay-excerpt" onclick="openArticle(7)">
           趁青岛中小学秋假，携妻儿南下抵沪。家人喜游乐之喧闹，早早赴迪士尼探幽揽胜；余素耽清静，索性独步乐园北界之界龙村。水网如织，草木蓊郁，偶跨轻轮南下寻湖，却为关卡所阻。临水远眺，云卷云舒，两处秋光，各得其乐……
         </p>
         <div class="essay-footer">
           <span>阅读全文约 8 分钟 · 字数 1980</span>
-          <span class="read-action-link">展卷细读 →</span>
+          <div style="display: inline-flex; align-items: center; gap: 10px;">
+            <a href="/posts/jielongcun-manxing.html" class="read-action-link" style="font-size: 0.85rem; color: var(--ink-light); text-decoration: none;" title="新标签页独立长卷阅读">单页 ↗</a>
+            <span class="read-action-link" onclick="openArticle(7)" style="cursor: pointer;">展卷细读 →</span>
+          </div>
         </div>
       </article>
 
       <!-- 文章卡片 9 -->
-      <article class="essay-card" onclick="openArticle(8)">
+      <article class="essay-card">
         <div class="essay-meta-row">
           <span class="essay-term-tag">霜降候</span>
           <span>甲辰年九月</span>
           <span>·</span>
           <span>故人重逢</span>
         </div>
-        <h3 class="essay-title">半生履痕致故人书：从齐鲁胶东到蓝色巨人，五十知天命归园记</h3>
-        <p class="essay-excerpt">
+        <h3 class="essay-title">
+          <a href="/posts/bansheng-lvhen.html" onclick="if(!event.ctrlKey && !event.metaKey){event.preventDefault(); openArticle(8);}">半生履痕致故人书：从齐鲁胶东到蓝色巨人，五十知天命归园记</a>
+        </h3>
+        <p class="essay-excerpt" onclick="openArticle(8)">
           一九七四年生于山东安丘，安丘一中、青岛大学校友。三十年间历经整流器厂、中天、浪潮、天泰与IBM之系统设计与方案咨询。五十知命，于万维网络筑东篱草堂，见字如面……
         </p>
         <div class="essay-footer">
           <span>阅读全文约 6 分钟 · 字数 1680</span>
-          <span class="read-action-link">展卷细读 →</span>
+          <div style="display: inline-flex; align-items: center; gap: 10px;">
+            <a href="/posts/bansheng-lvhen.html" class="read-action-link" style="font-size: 0.85rem; color: var(--ink-light); text-decoration: none;" title="新标签页独立长卷阅读">单页 ↗</a>
+            <span class="read-action-link" onclick="openArticle(8)" style="cursor: pointer;">展卷细读 →</span>
+          </div>
         </div>
       </article>
 
       <!-- 文章卡片 10 -->
-      <article class="essay-card" onclick="openArticle(9)">
+      <article class="essay-card">
         <div class="essay-meta-row">
           <span class="essay-term-tag">霜降候</span>
           <span>甲辰年九月</span>
           <span>·</span>
           <span>岁晚小像</span>
         </div>
-        <h3 class="essay-title">草堂居士小照漫记：六十归田，容颜未老心已闲</h3>
-        <p class="essay-excerpt">
+        <h3 class="essay-title">
+          <a href="/posts/caotang-xiaozhao.html" onclick="if(!event.ctrlKey && !event.metaKey){event.preventDefault(); openArticle(9);}">草堂居士小照漫记：六十归田，容颜未老心已闲</a>
+        </h3>
+        <p class="essay-excerpt" onclick="openArticle(9)">
           今日东篱小站既立，相册云阁初成。特选归隐后小照一帧，悬于草堂门首。虽已历六十春秋，然卸去案牍形役之后，眉目舒朗，方见自家本来面目……
         </p>
         <div class="essay-footer">
           <span>阅读全文约 5 分钟 · 字数 1350</span>
-          <span class="read-action-link">展卷细读 →</span>
+          <div style="display: inline-flex; align-items: center; gap: 10px;">
+            <a href="/posts/caotang-xiaozhao.html" class="read-action-link" style="font-size: 0.85rem; color: var(--ink-light); text-decoration: none;" title="新标签页独立长卷阅读">单页 ↗</a>
+            <span class="read-action-link" onclick="openArticle(9)" style="cursor: pointer;">展卷细读 →</span>
+          </div>
         </div>
       </article>
 
       <!-- 文章卡片 11 -->
-      <article class="essay-card" onclick="openArticle(10)">
+      <article class="essay-card">
         <div class="essay-meta-row">
           <span class="essay-term-tag">晚秋晴和</span>
           <span>甲辰年九月</span>
           <span>·</span>
           <span>草木生灵</span>
         </div>
-        <h3 class="essay-title">碧羽朱尾依怀卧：东篱草堂伴羽“乖宝”记</h3>
-        <p class="essay-excerpt">
+        <h3 class="essay-title">
+          <a href="/posts/yingwu-guaibao.html" onclick="if(!event.ctrlKey && !event.metaKey){event.preventDefault(); openArticle(10);}">碧羽朱尾依怀卧：东篱草堂伴羽“乖宝”记</a>
+        </h3>
+        <p class="essay-excerpt" onclick="openArticle(10)">
           家有一羽凤梨小太阳鹦鹉，名唤“乖宝”。顶顶微黄，两颊含朱，碧翅珊瑚尾。每日晨昏，最喜伏于襟前小憩，粉爪微钩，目光温存。山居伴灵禽，方知物我相融之天趣……
         </p>
         <div class="essay-footer">
           <span>阅读全文约 6 分钟 · 字数 1520</span>
-          <span class="read-action-link">展卷细读 →</span>
+          <div style="display: inline-flex; align-items: center; gap: 10px;">
+            <a href="/posts/yingwu-guaibao.html" class="read-action-link" style="font-size: 0.85rem; color: var(--ink-light); text-decoration: none;" title="新标签页独立长卷阅读">单页 ↗</a>
+            <span class="read-action-link" onclick="openArticle(10)" style="cursor: pointer;">展卷细读 →</span>
+          </div>
         </div>
       </article>
 
       <!-- 文章卡片 12 -->
-      <article class="essay-card" onclick="openArticle(11)">
+      <article class="essay-card">
         <div class="essay-meta-row">
           <span class="essay-term-tag">霜降三候</span>
           <span>甲辰年九月</span>
           <span>·</span>
           <span>晴耕雨读</span>
         </div>
-        <h3 class="essay-title">筑室网络记：以甲子生辰为契，建方寸东篱小站</h3>
-        <p class="essay-excerpt">
+        <h3 class="essay-title">
+          <a href="/posts/wangluo-anjia.html" onclick="if(!event.ctrlKey && !event.metaKey){event.preventDefault(); openArticle(11);}">筑室网络记：以甲子生辰为契，建方寸东篱小站</a>
+        </h3>
+        <p class="essay-excerpt" onclick="openArticle(11)">
           岁在甲辰，深秋霜降。偶起一念，欲于万维网络浩渺烟波之中，筑一草堂安顿暮年笔墨。取农历生辰之数‘七四零八零八’为名，挂匾东篱，不求喧哗，但存心迹……
         </p>
         <div class="essay-footer">
           <span>阅读全文约 5 分钟 · 字数 1180</span>
-          <span class="read-action-link">展卷细读 →</span>
+          <div style="display: inline-flex; align-items: center; gap: 10px;">
+            <a href="/posts/wangluo-anjia.html" class="read-action-link" style="font-size: 0.85rem; color: var(--ink-light); text-decoration: none;" title="新标签页独立长卷阅读">单页 ↗</a>
+            <span class="read-action-link" onclick="openArticle(11)" style="cursor: pointer;">展卷细读 →</span>
+          </div>
         </div>
       </article>
 
       <!-- 文章卡片 13 -->
-      <article class="essay-card" onclick="openArticle(12)">
+      <article class="essay-card">
         <div class="essay-meta-row">
           <span class="essay-term-tag">寒露后三日</span>
           <span>甲辰年九月</span>
           <span>·</span>
           <span>闲读偶得</span>
         </div>
-        <h3 class="essay-title">乙卯深秋试新制岩茶漫记：从山场气韵到壶中天地</h3>
-        <p class="essay-excerpt">
+        <h3 class="essay-title">
+          <a href="/posts/yancha-manji.html" onclick="if(!event.ctrlKey && !event.metaKey){event.preventDefault(); openArticle(12);}">乙卯深秋试新制岩茶漫记：从山场气韵到壶中天地</a>
+        </h3>
+        <p class="essay-excerpt" onclick="openArticle(12)">
           武夷山友寄来今年头春精焙之肉桂，开封已有焦糖与微辛幽香。引山泉沸之，初泡如山风破竹，三泡后汤质醇厚若甘饴。古人云“独啜得神”，退休后方知静心品茶与奔波名利场之别……
         </p>
         <div class="essay-footer">
           <span>阅读全文约 8 分钟 · 字数 1840</span>
-          <span class="read-action-link">展卷细读 →</span>
+          <div style="display: inline-flex; align-items: center; gap: 10px;">
+            <a href="/posts/yancha-manji.html" class="read-action-link" style="font-size: 0.85rem; color: var(--ink-light); text-decoration: none;" title="新标签页独立长卷阅读">单页 ↗</a>
+            <span class="read-action-link" onclick="openArticle(12)" style="cursor: pointer;">展卷细读 →</span>
+          </div>
         </div>
       </article>
 
       <!-- 文章卡片 14 -->
-      <article class="essay-card" onclick="openArticle(13)">
+      <article class="essay-card">
         <div class="essay-meta-row">
           <span class="essay-term-tag">秋分</span>
           <span>甲辰年八月</span>
           <span>·</span>
           <span>篱畔考证</span>
         </div>
-        <h3 class="essay-title">陶潜所采究竟何菊？后园试栽野菊与绿云小记</h3>
-        <p class="essay-excerpt">
+        <h3 class="essay-title">
+          <a href="/posts/taoqian-heju.html" onclick="if(!event.ctrlKey && !event.metaKey){event.preventDefault(); openArticle(13);}">陶潜所采究竟何菊？后园试栽野菊与绿云小记</a>
+        </h3>
+        <p class="essay-excerpt" onclick="openArticle(13)">
           东晋陶靖节先生“采菊东篱下”，后世多画大朵繁复名菊。然细考晋代风物，当时盆培之术尚稚，靖节所摘当多为山野小黄菊，清芬入药，亦可泛酒。今年余在竹篱旁移栽数株野菊，霜降前盛放，真得野逸之韵……
         </p>
         <div class="essay-footer">
           <span>阅读全文约 6 分钟 · 字数 1420</span>
-          <span class="read-action-link">展卷细读 →</span>
+          <div style="display: inline-flex; align-items: center; gap: 10px;">
+            <a href="/posts/taoqian-heju.html" class="read-action-link" style="font-size: 0.85rem; color: var(--ink-light); text-decoration: none;" title="新标签页独立长卷阅读">单页 ↗</a>
+            <span class="read-action-link" onclick="openArticle(13)" style="cursor: pointer;">展卷细读 →</span>
+          </div>
         </div>
       </article>
 
       <!-- 文章卡片 15 -->
-      <article class="essay-card" onclick="openArticle(14)">
+      <article class="essay-card">
         <div class="essay-meta-row">
           <span class="essay-term-tag">处暑</span>
           <span>甲辰年七月</span>
           <span>·</span>
           <span>岁晚回望</span>
         </div>
-        <h3 class="essay-title">解组归山记：脱卸公家衣帽，方悟三十年形役之苦</h3>
-        <p class="essay-excerpt">
+        <h3 class="essay-title">
+          <a href="/posts/jiezu-guishan.html" onclick="if(!event.ctrlKey && !event.metaKey){event.preventDefault(); openArticle(14);}">解组归山记：脱卸公家衣帽，方悟三十年形役之苦</a>
+        </h3>
+        <p class="essay-excerpt" onclick="openArticle(14)">
           交接印信案卷之日，步出衙署大门，忽见长空万里，凉风穿袖。昔年所谓要务、会议、评比，转眼皆如飞絮。及至归家坐定小轩，手注佳茗，听庭树鸟鸣，乃知天地万物本来充足，唯人心自扰之尔……
         </p>
         <div class="essay-footer">
           <span>阅读全文约 10 分钟 · 字数 2260</span>
-          <span class="read-action-link">展卷细读 →</span>
+          <div style="display: inline-flex; align-items: center; gap: 10px;">
+            <a href="/posts/jiezu-guishan.html" class="read-action-link" style="font-size: 0.85rem; color: var(--ink-light); text-decoration: none;" title="新标签页独立长卷阅读">单页 ↗</a>
+            <span class="read-action-link" onclick="openArticle(14)" style="cursor: pointer;">展卷细读 →</span>
+          </div>
         </div>
       </article>
     </div>
@@ -2904,10 +2984,14 @@
       <span style="margin: 0 10px; color: var(--ink-faint);">|</span>
       <span>孙希宝 谨致</span>
       <span style="margin: 0 10px; color: var(--ink-faint);">|</span>
+      <a href="/about.html" style="color: var(--ink-mid); text-decoration: none; border-bottom: 1px dotted var(--ink-light);" title="关于东篱居士孙希宝生平与草堂缘起">关于居士</a>
+      <span style="margin: 0 10px; color: var(--ink-faint);">|</span>
       <a href="/privacy.html" style="color: var(--ink-mid); text-decoration: none; border-bottom: 1px dotted var(--ink-light);" title="东篱草堂隐私权政策与合规规约">隐私政策与规约</a>
+      <span style="margin: 0 10px; color: var(--ink-faint);">|</span>
+      <a href="/sitemap.xml" style="color: var(--ink-mid); text-decoration: none; border-bottom: 1px dotted var(--ink-light);" title="站点地图">站点地图</a>
     </div>
     <div class="footer-copyright">
-      东篱草堂 · 岁次甲辰 晴耕雨读 · 域名 740808.xyz · <a href="/privacy.html" style="color: inherit; text-decoration: none;">隐私权政策</a>
+      东篱草堂 · 岁次甲辰 晴耕雨读 · 域名 740808.xyz · <a href="/about.html" style="color: inherit; text-decoration: none;">关于居士</a> · <a href="/privacy.html" style="color: inherit; text-decoration: none;">隐私权政策</a> · <a href="/sitemap.xml" style="color: inherit; text-decoration: none;">站点地图</a>
     </div>
   </footer>
 
@@ -2951,6 +3035,7 @@
   const ARTICLE_ARCHIVE = [
   {
     "title": "浪潮之巅见真章：从IBM“零号客户”谈企业级AI落地的七大长远考量",
+    "slug": "ibm-enterprise-ai-solution",
     "date": "岁次丙午十月十四 · 小雪初候",
     "category": "晴耕雨读 · 约 5200 字",
     "content": [
@@ -3009,6 +3094,7 @@
   },
   {
     "title": "鹏城盛会寄感怀：欣见大国元首同框，祈愿寰宇和睦天下安澜",
+    "slug": "shenzhen-apec-ganhuai",
     "date": "岁次丙午十月十三 · 深圳APEC盛会感怀",
     "category": "南山随笔 · 约 820 字",
     "content": [
@@ -3023,6 +3109,7 @@
   },
   {
     "title": "居停黄岛十五载：走遍天涯海角，此心最安唐岛湾",
+    "slug": "tangdaowan-shiwunian",
     "date": "岁次丙午十月初七 · 初冬漫步唐岛湾",
     "category": "南山随笔 · 约 1080 字",
     "content": [
@@ -3048,6 +3135,7 @@
   },
   {
     "title": "初冬独步张家楼：画家村里寻野趣，千亩枫林赏霜红",
+    "slug": "zhangjialou-fenglin",
     "date": "岁次丙午十月初六 · 初冬独游西海岸",
     "category": "草木生灵 · 约 860 字",
     "content": [
@@ -3068,6 +3156,7 @@
   },
   {
     "title": "沪上秋假漫记：故地重寻、亲情慰藉与申城烟火",
+    "slug": "shenjiang-qiujia",
     "date": "岁次丙午十月初 · 立冬携眷客沪",
     "category": "南山随笔 · 约 3180 字",
     "content": [
@@ -3123,6 +3212,7 @@
   },
   {
     "title": "申江旧迹廿四载：重访提篮桥客次处，忆浪潮中海岁月",
+    "slug": "tilanqiao-chongfang",
     "date": "岁次丙午九月三十 · 立冬重过申江",
     "category": "岁晚回望 · 约 2680 字",
     "content": [
@@ -3166,6 +3256,7 @@
   },
   {
     "title": "一瓣白馍见慈深：追怀祖父孙公讳兰亭",
+    "slug": "zhaihuai-zufu",
     "date": "岁次丙午九月廿八 · 霜降三候",
     "category": "岁晚回望 · 约 2150 字",
     "content": [
@@ -3199,6 +3290,7 @@
   },
   {
     "title": "沪滨秋假漫记：游界龙村水网，寻梦幻之境东界",
+    "slug": "jielongcun-manxing",
     "date": "岁次丙午九月廿七 · 暮秋客沪",
     "category": "南山随笔 · 约 1980 字",
     "content": [
@@ -3235,6 +3327,7 @@
   },
   {
     "title": "半生履痕致故人书：从齐鲁胶东到蓝色巨人，五十知天命归园记",
+    "slug": "bansheng-lvhen",
     "date": "岁次甲辰九月 · 霜降候",
     "category": "故人重逢 · 约 1680 字",
     "content": [
@@ -3250,6 +3343,7 @@
   },
   {
     "title": "草堂居士小照漫记：六十归田，容颜未老心已闲",
+    "slug": "caotang-xiaozhao",
     "date": "岁次甲辰九月廿九 · 霜降候",
     "category": "岁晚小像 · 约 1350 字",
     "content": [
@@ -3263,6 +3357,7 @@
   },
   {
     "title": "碧羽朱尾依怀卧：东篱草堂伴羽“乖宝”记",
+    "slug": "yingwu-guaibao",
     "date": "岁次甲辰九月 · 晚秋晴和",
     "category": "草木生灵 · 约 1520 字",
     "content": [
@@ -3278,6 +3373,7 @@
   },
   {
     "title": "筑室网络记：以甲子生辰为契，建方寸东篱小站",
+    "slug": "wangluo-anjia",
     "date": "甲辰年九月廿九 · 霜降三候",
     "category": "晴耕雨读 · 约 1180 字",
     "content": [
@@ -3289,6 +3385,7 @@
   },
   {
     "title": "乙卯深秋试新制岩茶漫记：从山场气韵到壶中天地",
+    "slug": "yancha-manji",
     "date": "甲辰年九月廿一 · 寒露后",
     "category": "闲读偶得 · 约 1840 字",
     "content": [
@@ -3300,6 +3397,7 @@
   },
   {
     "title": "陶潜所采究竟何菊？后园试栽野菊与绿云小记",
+    "slug": "taoqian-heju",
     "date": "甲辰年八月廿五 · 秋分后",
     "category": "篱畔考证 · 约 1420 字",
     "content": [
@@ -3311,6 +3409,7 @@
   },
   {
     "title": "解组归山记：脱卸公家衣帽，方悟三十年形役之苦",
+    "slug": "jiezu-guishan",
     "date": "甲辰年七月十六 · 处暑前夕",
     "category": "岁晚回望 · 约 2260 字",
     "content": [
@@ -3525,6 +3624,7 @@
       <span>时令：${art.date}</span>
       <span>辑录：${art.category}</span>
       <span>著者：东篱居士</span>
+      ${art.slug ? `<a href="/posts/${art.slug}.html" target="_blank" style="margin-left: auto; color: var(--seal-red); text-decoration: underline; font-size: 0.9rem;" title="在新标签页中打开独立长卷单页">独立单页长卷 ↗</a>` : ''}
     `;
 
     modalBody.innerHTML = art.content.map(p => {

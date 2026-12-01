@@ -1,5 +1,6 @@
 ---
 title: 鹏城盛会寄感怀：欣见大国元首同框，祈愿寰宇和睦天下安澜
+slug: shenzhen-apec-ganhuai
 date: 岁次丙午十月十三 · 深圳APEC盛会感怀
 solar_term: 小雪时节
 month_tag: 丙午年十月

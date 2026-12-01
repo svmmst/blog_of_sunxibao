@@ -1,9 +1,13 @@
 #!/usr/bin/env node
 
 /**
- * 东篱草堂 · 静态文存编纂引擎
- * 作用：读取 posts/*.md 中的文章，自动编译组装进 template.html 生成 index.html
- * 特点：零第三方依赖，纯 Node.js 原生 API，秒级极速构建
+ * 东篱草堂 · 静态文存编纂引擎 (SSG 静态多页生成架构)
+ * 作用：
+ * 1. 读取 posts/*.md 中的文章，自动编译组装进 template.html 生成首页 index.html
+ * 2. 读取 post-template.html 为每篇随笔生成独立的静态 HTML 网页（/posts/*.html），彻底击破 AdSense“低价值/单页内容”限制
+ * 3. 自动生成多页面站点地图 (sitemap.xml)、搜索引擎路标 (robots.txt)、AdSense 声明 (ads.txt)
+ * 4. 复制关于页 (about.html)、隐私页 (privacy.html) 及所有多媒体画卷至产物目录
+ * 特点：零第三方依赖，纯 Node.js 原生 API，毫秒级极速构建
  */
 
 const fs = require('fs');
@@ -12,7 +16,9 @@ const path = require('path');
 const ROOT_DIR = __dirname;
 const POSTS_DIR = path.join(ROOT_DIR, 'posts');
 const TEMPLATE_FILE = path.join(ROOT_DIR, 'template.html');
+const POST_TEMPLATE_FILE = path.join(ROOT_DIR, 'post-template.html');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
+const DIST_POSTS_DIR = path.join(DIST_DIR, 'posts');
 const OUTPUT_FILE = path.join(ROOT_DIR, 'index.html');
 const DIST_OUTPUT_FILE = path.join(DIST_DIR, 'index.html');
 
@@ -46,17 +52,55 @@ function parseMarkdownFile(filePath) {
   return { meta, paragraphs, bodyRaw, filename: path.basename(filePath) };
 }
 
+function sanitizeMetaText(str) {
+  return (str || '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/["\r\n\t]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function renderPostContentHtml(paragraphs) {
+  return paragraphs.map(p => {
+    const trimmed = p.trim();
+    const imgMatch = trimmed.match(/^!\[(.*?)\]\((.*?)\)$/);
+    if (imgMatch) {
+      const alt = imgMatch[1];
+      const src = imgMatch[2];
+      return `      <figure class="article-figure"><img src="${src}" alt="${alt}" loading="lazy">${alt ? `<figcaption>▲ ${alt}</figcaption>` : ''}</figure>`;
+    }
+    // 处理行内代码 `code`
+    const safeP = trimmed.replace(/`([^`]+)`/g, '<code>$1</code>');
+    return `      <p>${safeP}</p>`;
+  }).join('\n');
+}
+
 function build() {
-  console.log('🍵 正在汇纂【东篱草堂】文章存卷……');
+  console.log('🍵 正在汇纂【东篱草堂】文章存卷与全站静态单页……');
 
   if (!fs.existsSync(POSTS_DIR)) {
     fs.mkdirSync(POSTS_DIR, { recursive: true });
   }
 
   if (!fs.existsSync(TEMPLATE_FILE)) {
-    console.error('❌ 未找到 template.html 模板文件');
+    console.error('❌ 未找到 template.html 首页模板文件');
     process.exit(1);
   }
+
+  if (!fs.existsSync(POST_TEMPLATE_FILE)) {
+    console.error('❌ 未找到 post-template.html 文章单页模板文件');
+    process.exit(1);
+  }
+
+  if (!fs.existsSync(DIST_DIR)) {
+    fs.mkdirSync(DIST_DIR, { recursive: true });
+  }
+
+  if (!fs.existsSync(DIST_POSTS_DIR)) {
+    fs.mkdirSync(DIST_POSTS_DIR, { recursive: true });
+  }
+
+  const postTemplateSource = fs.readFileSync(POST_TEMPLATE_FILE, 'utf-8');
 
   const files = fs.readdirSync(POSTS_DIR)
     .filter(f => f.endsWith('.md'))
@@ -84,12 +128,15 @@ function build() {
 
   console.log(`📖 共读取 ${posts.length} 篇草堂随笔:`);
   posts.forEach((p, idx) => {
-    console.log(`   ${idx + 1}. [${p.meta.category || '随笔'}] ${p.meta.title} (${p.meta.date || '无日期'})`);
+    const slug = p.meta.slug || p.filename.replace(/\.md$/, '');
+    p.meta.slug = slug;
+    console.log(`   ${idx + 1}. [${p.meta.category || '随笔'}] ${p.meta.title} (${slug})`);
   });
 
-  // 1. 生成文章卡片 HTML
+  // 1. 生成首页文章卡片 HTML（支持原生超链接与无缝弹窗兼容）
   const cardsHtml = posts.map((post, idx) => {
     const m = post.meta;
+    const slug = m.slug;
     const termTag = m.solar_term || '时令';
     const monthTag = m.month_tag || '岁次甲辰';
     const category = m.category || '闲读偶得';
@@ -98,20 +145,25 @@ function build() {
     const excerpt = m.excerpt || (post.paragraphs[0] ? post.paragraphs[0].slice(0, 110) + '……' : '');
 
     return `      <!-- 文章卡片 ${idx + 1} -->
-      <article class="essay-card" onclick="openArticle(${idx})">
+      <article class="essay-card">
         <div class="essay-meta-row">
           <span class="essay-term-tag">${termTag}</span>
           <span>${monthTag}</span>
           <span>·</span>
           <span>${category}</span>
         </div>
-        <h3 class="essay-title">${m.title}</h3>
-        <p class="essay-excerpt">
+        <h3 class="essay-title">
+          <a href="/posts/${slug}.html" onclick="if(!event.ctrlKey && !event.metaKey){event.preventDefault(); openArticle(${idx});}">${m.title}</a>
+        </h3>
+        <p class="essay-excerpt" onclick="openArticle(${idx})">
           ${excerpt}
         </p>
         <div class="essay-footer">
           <span>阅读全文约 ${readTime} 分钟 · 字数 ${wordCount}</span>
-          <span class="read-action-link">展卷细读 →</span>
+          <div style="display: inline-flex; align-items: center; gap: 10px;">
+            <a href="/posts/${slug}.html" class="read-action-link" style="font-size: 0.85rem; color: var(--ink-light); text-decoration: none;" title="新标签页独立长卷阅读">单页 ↗</a>
+            <span class="read-action-link" onclick="openArticle(${idx})" style="cursor: pointer;">展卷细读 →</span>
+          </div>
         </div>
       </article>`;
   }).join('\n\n');
@@ -119,6 +171,7 @@ function build() {
   // 2. 生成弹窗数据 JSON (支持 Markdown 图片语法自动装裱为宣纸画框)
   const essaysData = posts.map(post => ({
     title: post.meta.title,
+    slug: post.meta.slug,
     date: post.meta.date,
     category: `${post.meta.category} · 约 ${post.meta.word_count || post.bodyRaw.replace(/\s+/g, '').length} 字`,
     content: post.paragraphs.map(p => {
@@ -132,20 +185,74 @@ function build() {
     })
   }));
 
-  // 3. 读取模板并替换占位符
+  // 3. 读取首页模板并替换占位符
   let template = fs.readFileSync(TEMPLATE_FILE, 'utf-8');
   template = template.replace('{{ESSAY_COUNT}}', posts.length);
   template = template.replace('{{ESSAYS_CARDS}}', cardsHtml);
   template = template.replace('{{ESSAYS_DATA}}', JSON.stringify(essaysData, null, 2));
 
-  // 4. 写出产物文件（输出至 dist 目录及根目录）
-  if (!fs.existsSync(DIST_DIR)) {
-    fs.mkdirSync(DIST_DIR, { recursive: true });
-  }
+  // 4. 写出首页产物文件（输出至 dist 目录及根目录）
   fs.writeFileSync(DIST_OUTPUT_FILE, template, 'utf-8');
   fs.writeFileSync(OUTPUT_FILE, template, 'utf-8');
 
-  // 复制社交分享大卡片横幅、门首小像及文章所有配图 (jpg, jpeg, png, webp, svg, ico)
+  // 5. 编纂独立文章单页（SSG 生成 /posts/*.html）
+  console.log(`📜 正在为 ${posts.length} 篇随笔生成独立的静态 HTML 网页……`);
+  posts.forEach((post, idx) => {
+    const m = post.meta;
+    const slug = m.slug;
+    const termTag = m.solar_term || '时令';
+    const monthTag = m.month_tag || '岁次甲辰';
+    const category = m.category || '晴耕雨读';
+    const wordCount = m.word_count || post.bodyRaw.replace(/\s+/g, '').length;
+    const readTime = m.read_time || Math.max(3, Math.ceil(wordCount / 280));
+    const cleanExcerpt = sanitizeMetaText(m.excerpt || (post.paragraphs[0] ? post.paragraphs[0].slice(0, 140) : m.title));
+    const contentHtml = renderPostContentHtml(post.paragraphs);
+    const canonicalUrl = `https://740808.xyz/posts/${slug}.html`;
+
+    // 上一篇 / 下一篇翻卷导航
+    const prevPost = idx > 0 ? posts[idx - 1] : null;
+    const nextPost = idx < posts.length - 1 ? posts[idx + 1] : null;
+
+    const prevHtml = prevPost
+      ? `      <a href="/posts/${prevPost.meta.slug}.html" class="post-nav-item">
+        <span class="post-nav-label">← 翻阅前篇</span>
+        <span class="post-nav-title">${prevPost.meta.title}</span>
+      </a>`
+      : `      <div class="post-nav-item post-nav-empty">
+        <span class="post-nav-label">开篇首卷</span>
+        <span class="post-nav-title">已抵草堂文存第一卷</span>
+      </div>`;
+
+    const nextHtml = nextPost
+      ? `      <a href="/posts/${nextPost.meta.slug}.html" class="post-nav-item" style="text-align: right;">
+        <span class="post-nav-label">展读后卷 →</span>
+        <span class="post-nav-title">${nextPost.meta.title}</span>
+      </a>`
+      : `      <div class="post-nav-item post-nav-empty" style="text-align: right;">
+        <span class="post-nav-label">岁晚压卷</span>
+        <span class="post-nav-title">已抵草堂最新文存</span>
+      </div>`;
+
+    let postHtml = postTemplateSource;
+    postHtml = postHtml.replace(/\{\{TITLE\}\}/g, m.title);
+    postHtml = postHtml.replace(/\{\{SLUG\}\}/g, slug);
+    postHtml = postHtml.replace(/\{\{DATE\}\}/g, m.date || '岁次甲辰');
+    postHtml = postHtml.replace(/\{\{SOLAR_TERM\}\}/g, termTag);
+    postHtml = postHtml.replace(/\{\{MONTH_TAG\}\}/g, monthTag);
+    postHtml = postHtml.replace(/\{\{CATEGORY\}\}/g, category);
+    postHtml = postHtml.replace(/\{\{WORD_COUNT\}\}/g, wordCount);
+    postHtml = postHtml.replace(/\{\{READ_TIME\}\}/g, readTime);
+    postHtml = postHtml.replace(/\{\{EXCERPT\}\}/g, cleanExcerpt);
+    postHtml = postHtml.replace(/\{\{CONTENT_HTML\}\}/g, contentHtml);
+    postHtml = postHtml.replace(/\{\{PREV_POST_HTML\}\}/g, prevHtml);
+    postHtml = postHtml.replace(/\{\{NEXT_POST_HTML\}\}/g, nextHtml);
+    postHtml = postHtml.replace(/\{\{CANONICAL_URL\}\}/g, canonicalUrl);
+
+    const postDistPath = path.join(DIST_POSTS_DIR, `${slug}.html`);
+    fs.writeFileSync(postDistPath, postHtml, 'utf-8');
+  });
+
+  // 6. 复制社交分享大卡片横幅、门首小像及文章所有配图 (jpg, jpeg, png, webp, svg, ico)
   const imageExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp', '.svg', '.ico']);
   fs.readdirSync(ROOT_DIR).forEach(file => {
     const ext = path.extname(file).toLowerCase();
@@ -154,12 +261,15 @@ function build() {
     }
   });
 
-  // 5. 复制独立合规页面 (如 privacy.html 隐私政策声明)
+  // 7. 复制独立页面 (about.html 关于居士与草堂志、privacy.html 隐私政策声明)
+  if (fs.existsSync(path.join(ROOT_DIR, 'about.html'))) {
+    fs.copyFileSync(path.join(ROOT_DIR, 'about.html'), path.join(DIST_DIR, 'about.html'));
+  }
   if (fs.existsSync(path.join(ROOT_DIR, 'privacy.html'))) {
     fs.copyFileSync(path.join(ROOT_DIR, 'privacy.html'), path.join(DIST_DIR, 'privacy.html'));
   }
 
-  // 6. 自动生成搜索引擎索引路标 (robots.txt - 显式声明禁止爬虫抓取动态 API 接口，节省爬取额度)
+  // 8. 自动生成搜索引擎索引路标 (robots.txt)
   const robotsTxt = `User-agent: *
 Allow: /
 Disallow: /api/
@@ -168,33 +278,38 @@ Sitemap: https://740808.xyz/sitemap.xml
   fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf-8');
   fs.writeFileSync(path.join(ROOT_DIR, 'robots.txt'), robotsTxt, 'utf-8');
 
-  // 7. 自动生成站点地图 (sitemap.xml - 符合 Google/Baidu 标准，严禁携带 # 锚点)
+  // 9. 自动生成完整站点地图 (sitemap.xml - 包含首页、关于页、隐私页与全部 15+ 篇独立文章单页)
   const todayIso = new Date().toISOString().split('T')[0];
+  const sitemapUrls = [
+    `  <url>\n    <loc>https://740808.xyz/</loc>\n    <lastmod>${todayIso}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>`,
+    `  <url>\n    <loc>https://740808.xyz/about.html</loc>\n    <lastmod>${todayIso}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.9</priority>\n  </url>`
+  ];
+
+  posts.forEach(p => {
+    sitemapUrls.push(`  <url>\n    <loc>https://740808.xyz/posts/${p.meta.slug}.html</loc>\n    <lastmod>${todayIso}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`);
+  });
+
+  sitemapUrls.push(`  <url>\n    <loc>https://740808.xyz/privacy.html</loc>\n    <lastmod>${todayIso}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.5</priority>\n  </url>`);
+
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://740808.xyz/</loc>
-    <lastmod>${todayIso}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://740808.xyz/privacy.html</loc>
-    <lastmod>${todayIso}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
+${sitemapUrls.join('\n')}
 </urlset>
 `;
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf-8');
   fs.writeFileSync(path.join(ROOT_DIR, 'sitemap.xml'), sitemapXml, 'utf-8');
 
-  // 8. 自动生成 Google AdSense 授权发布商声明 (ads.txt)
+  // 10. 自动生成 Google AdSense 授权发布商声明 (ads.txt)
   const adsTxt = `google.com, pub-1156870621287175, DIRECT, f08c47fec0942fa0\n`;
   fs.writeFileSync(path.join(DIST_DIR, 'ads.txt'), adsTxt, 'utf-8');
   fs.writeFileSync(path.join(ROOT_DIR, 'ads.txt'), adsTxt, 'utf-8');
 
-  console.log(`✨ 编纂完成！已生成 HTML、robots.txt、sitemap.xml、privacy.html 及 ads.txt 索引文件`);
+  console.log(`✨ 编纂完成！已生成：`);
+  console.log(`   - 首页 (index.html)`);
+  console.log(`   - 关于居士档案 (about.html)`);
+  console.log(`   - 隐私合规声明 (privacy.html)`);
+  console.log(`   - 独立长卷文章单页 ${posts.length} 篇 (/dist/posts/*.html)`);
+  console.log(`   - 完整搜索引擎索引路标 (sitemap.xml 共 ${sitemapUrls.length} 个独立 URL，robots.txt, ads.txt)`);
 }
 
 build();

@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <title>东篱草堂 · 关于居士孙希宝与草堂缘起 (About Dongli Cottage)</title>
+  <meta name="author" content="孙希宝">
+  <!-- Google AdSense 官方验证与广告代码 -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1156870621287175"
+     crossorigin="anonymous"></script>
+  <meta name="description" content="孙希宝（东篱居士）的个人背景、三十年系统设计与架构咨询生平档案，及独立博客【东篱草堂】（740808.xyz）建站缘起。一九七四年生于山东安丘，安丘一中、青岛大学校友，历经整流器厂、中天、浪潮、天泰与IBM三十载春秋。五十知天命，于赛博云山晴耕雨读，静候故友。">
+  <meta name="keywords" content="孙希宝, 孙希宝简介, 孙希宝背景, 孙希宝简历, 东篱居士, 740808, 安丘一中 孙希宝, 青岛大学 孙希宝, 浪潮 孙希宝, IBM 孙希宝">
+  <link rel="canonical" href="https://740808.xyz/about.html">
+
+  <!-- 结构化数据 (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "孙希宝",
+      "alternateName": "东篱居士",
+      "birthDate": "1974",
+      "birthPlace": {
+        "@type": "Place",
+        "name": "山东省安丘市"
+      },
+      "alumniOf": [
+        { "@type": "EducationalOrganization", "name": "山东安丘一中" },
+        { "@type": "EducationalOrganization", "name": "青岛大学" }
+      ],
+      "url": "https://740808.xyz",
+      "email": "sunxibao@gmail.com",
+      "image": "https://img.740808.xyz/SUNXIBAO.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/%E5%B8%8C%E5%AE%9D-%E5%AD%99-8b0958178/",
+        "https://github.com/svmmst"
+      ],
+      "description": "三十载IT系统设计与架构咨询师，五十知天命于东篱草堂晴耕雨读、手作清茗。"
+    }
+  }
+  </script>
+
+  <!-- Open Graph 社交分享元标签 -->
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://740808.xyz/about.html">
+  <meta property="og:site_name" content="东篱草堂">
+  <meta property="og:title" content="东篱草堂 · 关于居士孙希宝与草堂缘起">
+  <meta property="og:description" content="孙希宝（东篱居士）三十载金融与企业系统架构生涯，五十知命归园赛博云山，晴耕雨读，见字如面。">
+  <meta property="og:image" content="https://img.740808.xyz/SUNXIBAO.jpg">
+
+  <!-- 引入中文字体：思源宋体 (典雅书卷) 与 马善政毛笔字体 (文人洒脱) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       设计规范与色彩体系 (东篱草堂 · 宣纸水墨 · 晴耕雨读)
+       ========================================================================== */
+    :root {
+      --bg: #f6f2e9;
+      --bg-paper: #faf7f0;
+      --bg-surface: #ffffff;
+      --bg-card: #fbf9f4;
+      --bg-hover: #ede7d8;
+      --border: #dfd7c5;
+      --border-subtle: #eae3d3;
+
+      --ink-dark: #23201d;       /* 徽墨焦黑 */
+      --ink-mid: #524d45;        /* 研墨深灰 */
+      --ink-light: #7a7367;      /* 淡墨轻赭 */
+      --ink-faint: #a69f91;      /* 浮云微灰 */
+
+      --seal-red: #a43425;       /* 朱砂印泥红 */
+      --seal-red-hover: #ba3c2c;
+      --seal-red-bg: #fbeee9;
+      --chrys-gold: #b38528;     /* 篱畔秋菊金 */
+      --chrys-gold-bg: #faf2df;
+      --bamboo-green: #48614a;   /* 幽篁竹青 */
+      --bamboo-green-bg: #eef3ee;
+      --tea-brown: #7c5c36;      /* 煎茶陈褐 */
+
+      --font-brush: 'Ma Shan Zheng', 'Kaiti SC', 'STKaiti', 'KaiTi', '楷体', cursive, serif;
+      --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 14px;
+      --shadow-soft: 0 4px 20px rgba(50, 40, 30, 0.05);
+      --shadow-card: 0 6px 18px rgba(45, 35, 25, 0.04), 0 1px 3px rgba(45, 35, 25, 0.03);
+      --shadow-seal: 0 2px 6px rgba(164, 52, 37, 0.25);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #161513;
+        --bg-paper: #1c1b18;
+        --bg-surface: #24221e;
+        --bg-card: #22201c;
+        --bg-hover: #2e2b26;
+        --border: #35322b;
+        --border-subtle: #292721;
+
+        --ink-dark: #eee8dc;
+        --ink-mid: #bdb5a5;
+        --ink-light: #91897b;
+        --ink-faint: #676156;
+
+        --seal-red: #bd4837;
+        --seal-red-hover: #d25744;
+        --seal-red-bg: #301f1c;
+        --chrys-gold: #c79a3c;
+        --chrys-gold-bg: #2d2618;
+        --bamboo-green: #68856a;
+        --bamboo-green-bg: #1c261e;
+        --tea-brown: #a48259;
+
+        --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.35);
+        --shadow-card: 0 6px 18px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2);
+        --shadow-seal: 0 2px 8px rgba(189, 72, 55, 0.3);
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #161513;
+      --bg-paper: #1c1b18;
+      --bg-surface: #24221e;
+      --bg-card: #22201c;
+      --bg-hover: #2e2b26;
+      --border: #35322b;
+      --border-subtle: #292721;
+
+      --ink-dark: #eee8dc;
+      --ink-mid: #bdb5a5;
+      --ink-light: #91897b;
+      --ink-faint: #676156;
+
+      --seal-red: #bd4837;
+      --seal-red-hover: #d25744;
+      --seal-red-bg: #301f1c;
+      --chrys-gold: #c79a3c;
+      --chrys-gold-bg: #2d2618;
+      --bamboo-green: #68856a;
+      --bamboo-green-bg: #1c261e;
+      --tea-brown: #a48259;
+
+      --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --shadow-card: 0 6px 18px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2);
+      --shadow-seal: 0 2px 8px rgba(189, 72, 55, 0.3);
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink-dark);
+      font-family: var(--font-serif);
+      line-height: 1.85;
+      font-size: 16px;
+      letter-spacing: 0.02em;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(180, 150, 100, 0.04) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(100, 130, 90, 0.03) 0%, transparent 50%);
+    }
+
+    .dongli-container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px 80px 20px;
+    }
+
+    /* 顶部导航返回栏 */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--seal-red);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--seal-red-bg);
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--seal-red);
+      color: #ffffff;
+    }
+
+    .nav-link {
+      color: var(--ink-mid);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--bg-hover);
+      color: var(--ink-dark);
+    }
+
+    .theme-toggle-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--ink-mid);
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      background: var(--bg-hover);
+      color: var(--ink-dark);
+    }
+
+    /* 卷首标题区 */
+    .about-header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding-bottom: 24px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .about-badge {
+      display: inline-block;
+      font-family: var(--font-brush);
+      font-size: 1.15rem;
+      color: var(--seal-red);
+      background: var(--seal-red-bg);
+      padding: 4px 16px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+      letter-spacing: 0.08em;
+    }
+
+    .about-title {
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+      font-family: var(--font-brush);
+    }
+
+    .about-meta {
+      font-size: 0.88rem;
+      color: var(--ink-light);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* 正文宣纸画卷卡片 */
+    .about-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 40px 36px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 36px;
+    }
+
+    /* 肖像小照装裱 */
+    .portrait-wrapper {
+      float: right;
+      margin: 0 0 24px 28px;
+      text-align: center;
+      max-width: 220px;
+    }
+
+    .portrait-img {
+      width: 100%;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      padding: 4px;
+      background: var(--bg-surface);
+    }
+
+    .portrait-caption {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--ink-light);
+      font-family: var(--font-brush);
+      letter-spacing: 0.05em;
+    }
+
+    @media (max-width: 640px) {
+      .portrait-wrapper {
+        float: none;
+        margin: 0 auto 24px auto;
+        max-width: 200px;
+      }
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      margin-top: 36px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-brush);
+    }
+
+    .section-title:first-of-type {
+      margin-top: 0;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 20px;
+      background: var(--seal-red);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    p {
+      margin-bottom: 18px;
+      color: var(--ink-mid);
+      text-align: justify;
+      text-indent: 2em;
+      line-height: 2.0;
+    }
+
+    .lead-p {
+      font-size: 1.06rem;
+      color: var(--ink-dark);
+      font-weight: 500;
+    }
+
+    /* 编年史时间线 */
+    .timeline-tree {
+      position: relative;
+      padding-left: 28px;
+      border-left: 2px solid var(--border);
+      margin: 24px 0 24px 12px;
+    }
+
+    .timeline-branch {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .timeline-branch:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -35px;
+      top: 5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--seal-red);
+      border: 3px solid var(--bg-paper);
+      box-shadow: 0 0 0 1px var(--seal-red);
+    }
+
+    .timeline-period {
+      font-size: 0.88rem;
+      color: var(--seal-red);
+      font-family: var(--font-brush);
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .timeline-entity {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      font-family: var(--font-serif);
+      margin-bottom: 6px;
+    }
+
+    .timeline-role {
+      font-size: 0.95rem;
+      color: var(--ink-mid);
+      line-height: 1.7;
+    }
+
+    .timeline-tag-pill {
+      display: inline-block;
+      background: var(--bg-hover);
+      color: var(--ink-light);
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-top: 6px;
+    }
+
+    /* 诗卷引言引纸框 */
+    .poem-quote-box {
+      background: var(--bg-card);
+      border-left: 3px solid var(--chrys-gold);
+      padding: 16px 20px;
+      margin: 24px 0;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-style: normal;
+    }
+
+    .poem-quote-box p {
+      text-indent: 0;
+      margin-bottom: 0;
+      color: var(--ink-dark);
+    }
+
+    /* 联系渠道卡片 */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .contact-card h4 {
+      font-size: 0.95rem;
+      color: var(--ink-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contact-card a {
+      color: var(--seal-red);
+      text-decoration: underline;
+      font-size: 0.9rem;
+      word-break: break-all;
+    }
+
+    /* 页脚 */
+    .about-footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--ink-light);
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .about-footer a {
+      color: var(--ink-mid);
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    .about-footer a:hover {
+      color: var(--seal-red);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<div class="dongli-container">
+
+  <!-- 顶部导航 -->
+  <nav class="top-nav">
+    <div class="nav-links">
+      <a href="/" class="back-btn">← 归返草堂门首</a>
+      <a href="/" class="nav-link">草堂文存</a>
+      <a href="/privacy.html" class="nav-link">隐私政策</a>
+    </div>
+    <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()">切换墨韵 (日夜模式)</button>
+  </nav>
+
+  <!-- 卷首标头 -->
+  <header class="about-header">
+    <div class="about-badge">东篱草堂志 · 居士生平档案</div>
+    <h1 class="about-title">采菊东篱下 · 悠然见南山</h1>
+    <div class="about-meta">
+      <span>著者：孙希宝（东篱居士）</span>
+      <span>生辰：一九七四（甲寅年农历八月初八）</span>
+      <span>籍贯：山东安丘</span>
+      <span>现居：青岛西海岸</span>
+    </div>
+  </header>
+
+  <!-- 正文宣纸画卷卡片 -->
+  <main class="about-card">
+
+    <!-- 主人小像框 -->
+    <div class="portrait-wrapper">
+      <img src="https://img.740808.xyz/SUNXIBAO.jpg" alt="东篱草堂主人 孙希宝 归隐小照" class="portrait-img" loading="lazy">
+      <div class="portrait-caption">▲ 东篱草堂主人 孙希宝 归隐小照</div>
+    </div>
+
+    <p class="lead-p">
+      人生到处知何似，应似飞鸿踏雪泥。泥上偶然留指爪，鸿飞那复计东西。余一九七四年生于山东安丘齐鲁之野，三十载穿行于工信浪潮与金融大工程之间。及至知天命之年，解组归山，于万维网络浩渺烟波之中辟此【东篱草堂】，挂匾域名“740808”。晨兴理荒秽，带月荷锄归；晴耕雨读，莳花烹茗，静候故友。
+    </p>
+
+    <!-- 卷一：桑梓与求学 -->
+    <h2 class="section-title">卷一 · 齐鲁桑梓与黉舍求学</h2>
+    <p>
+      山东安丘，齐鲁腹地，汶水环抱，自古民风淳朴温厚。一九九〇年至一九九三年，余负笈于山东安丘一中，在古朴严肃之庠序中浸润求索，打下一生诚恳坚韧之底色。
+    </p>
+    <p>
+      一九九三年，余东行至黄海之滨，求学于青岛大学，研习工学之术。胶澳海风浩荡四年，正逢计算机与信息科技萌芽之期。在青大校园图书馆与微机机房的长夜中，指尖初叩键盘，奠定了毕生以系统设计与架构咨询为业之基石。
+    </p>
+
+    <!-- 卷二：三十载工程沉淀 -->
+    <h2 class="section-title">卷二 · 三十年系统架构与工程行迹</h2>
+    <p>
+      三十载春秋弹指一挥间。余曾历经工业实体制造、国内金融银行核心系统、大型企业资金结算、企业集团信息化治理，直至入职全球顶尖科技企业 IBM 十余载，深耕大型架构咨询与数据科学：
+    </p>
+
+    <div class="timeline-tree">
+      <div class="timeline-branch">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">1997 - 1998</div>
+        <div class="timeline-entity">青岛整流器总厂</div>
+        <div class="timeline-role">步出大学黉舍，初入社会。扎根岛城实体工业基石，奠定工程严谨务实之风。</div>
+        <span class="timeline-tag-pill">实体工业制造</span>
+      </div>
+
+      <div class="timeline-branch">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">1998 - 2001</div>
+        <div class="timeline-entity">长天集团 · 青岛中天科技</div>
+        <div class="timeline-role">投身国内金融信息化大潮，深耕银行核心业务系统开发与大工程技术攻坚。</div>
+        <span class="timeline-tag-pill">银行核心系统</span>
+      </div>
+
+      <div class="timeline-branch">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2001 - 2005</div>
+        <div class="timeline-entity">浪潮通用软件公司</div>
+        <div class="timeline-role">执笔企业大型资金结算系统架构设计与研发，驻点上海中海集团等大型央企核心系统一线。</div>
+        <span class="timeline-tag-pill">资金结算架构</span>
+      </div>
+
+      <div class="timeline-branch">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2006 - 2009</div>
+        <div class="timeline-entity">青岛天泰房地产集团</div>
+        <div class="timeline-role">总揽大型企业集团信息化整体规划与数字治理，从底层微观代码迈向宏观战略布局。</div>
+        <span class="timeline-tag-pill">集团信息化治理</span>
+      </div>
+
+      <div class="timeline-branch">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2010 - 至今</div>
+        <div class="timeline-entity">IBM（国际商业机器）</div>
+        <div class="timeline-role">十余载深耕金融银行业核心系统设计开发、顶层方案咨询与复杂大工程架构之道，任高级咨询经理与数据科学专家。</div>
+        <span class="timeline-tag-pill">企业级方案咨询 · 复杂架构</span>
+      </div>
+    </div>
+
+    <!-- 卷三：五十知天命与东篱草堂 -->
+    <h2 class="section-title">卷三 · 五十知命与东篱草堂缘起</h2>
+    <div class="poem-quote-box">
+      <p>“结庐在人境，而无车马喧。问君何能尔？心远地自偏。采菊东篱下，悠然见南山。” —— 陶渊明</p>
+    </div>
+    <p>
+      孔子云：“五十而知天命。”人之一生，少壮时当如长风破浪，锐意进取；及至知命之年，方知繁华落尽、返璞归真之可贵。昔年所谓要务、头衔与功名，如过眼云烟；唯有山野草木之清芬、瓦壶清茗之温存、手作木石之从容，方属己身真切受用者。
+    </p>
+    <p>
+      “740808.xyz”之域名，取余农历诞辰一九七四年八月初八之数。于此立站，不为趋名逐利，实为五十知天命之后，筑一处安顿心灵之精神原乡。草堂常伴一羽凤梨小太阳鹦鹉，名唤“乖宝”，伏胸温顺，相依相伴；庭前莳花弄草，案头陶然手作，烹泉品武夷岩茶与陈年普洱，以此度日，其乐何极！
+    </p>
+
+    <!-- 卷四：尺素传鸿与重逢凭信 -->
+    <h2 class="section-title">卷四 · 尺素传鸿与故人凭信</h2>
+    <p>
+      草堂柴扉常开，山泉初汲。若君曾与我寒窗苦读于安丘一中、青岛大学，或曾并肩攻坚于中天、浪潮、天泰、IBM之长夜长谈，偶然因念及余名而推开此扇柴扉——见字如面。知我者不必言谢，亦无需客套。随时可由以下渠道尺素传鸿：
+    </p>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h4>📮 草堂专属书箱</h4>
+        <a href="mailto:sunxibao@gmail.com">sunxibao@gmail.com</a>
+        <span style="font-size: 0.8rem; color: var(--ink-faint);">长卷书信、故人相认与技术闲叙均可直达</span>
+      </div>
+
+      <div class="contact-card">
+        <h4>💼 领英职业档案 (LinkedIn)</h4>
+        <a href="https://www.linkedin.com/in/%E5%B8%8C%E5%AE%9D-%E5%AD%99-8b0958178/" target="_blank" rel="noopener noreferrer">Xibao Sun on LinkedIn ↗</a>
+        <span style="font-size: 0.8rem; color: var(--ink-faint);">查阅三十年金融与企业方案架构履历</span>
+      </div>
+
+      <div class="contact-card">
+        <h4>🐙 GitHub 源码阁</h4>
+        <a href="https://github.com/svmmst" target="_blank" rel="noopener noreferrer">github.com/svmmst ↗</a>
+        <span style="font-size: 0.8rem; color: var(--ink-faint);">开源代码工程与东篱草堂文存代码仓</span>
+      </div>
+
+      <div class="contact-card">
+        <h4>🍵 煮茗候友留言簿</h4>
+        <a href="/#tab-guestbook">移步草堂门首题壁留言 →</a>
+        <span style="font-size: 0.8rem; color: var(--ink-faint);">对诗词暗号，题留墨迹数言</span>
+      </div>
+    </div>
+
+    <!-- 卷五：独立博闻合规声明 -->
+    <h2 class="section-title">卷五 · 原创文存与站长合规宣言</h2>
+    <p>
+      本站所有文章均出自孙希宝个人亲笔所撰，记录半生履痕、故土亲情、草木时令、手作审美与系统架构之深度思索。本站坚持严格的原创标准与学术诚信，文中所附小照皆为个人及家庭实景所摄，绝不采用抓取洗稿、机器拼凑等低质内容。
+    </p>
+    <p>
+      本站严格遵循 Google AdSense、Google Search Essentials 及国际网络合规准则。关于用户隐私权保障、Cookie 使用声明及第三方广告服务合规，请详阅<a href="/privacy.html" style="color: var(--seal-red); text-decoration: underline;">《东篱草堂隐私权政策与合规规约》</a>。
+    </p>
+
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="about-footer">
+    <p>
+      <a href="/">草堂门首</a> |
+      <a href="/about.html">关于居士</a> |
+      <a href="/privacy.html">隐私政策</a> |
+      <a href="/sitemap.xml">站点地图</a>
+    </p>
+    <p style="margin-top: 10px; color: var(--ink-faint);">
+      东篱草堂 · 岁次甲辰 晴耕雨读 · 域名 740808.xyz · 孙希宝 版权所有
+    </p>
+  </footer>
+
+</div>
+
+<script>
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme') || 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('dongli_theme', next);
+    } catch(e) {}
+  }
+
+  (function initTheme() {
+    try {
+      const saved = localStorage.getItem('dongli_theme');
+      if (saved) {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch(e) {}
+  })();
+</script>
+
+</body>
+</html>

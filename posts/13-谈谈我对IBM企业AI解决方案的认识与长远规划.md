@@ -1,5 +1,6 @@
 ---
 title: 浪潮之巅见真章：从IBM“零号客户”谈企业级AI落地的七大长远考量
+slug: ibm-enterprise-ai-solution
 date: 岁次丙午十月十四 · 小雪初候
 solar_term: 小雪初候
 month_tag: 丙午年十月
