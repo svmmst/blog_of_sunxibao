@@ -145,7 +145,7 @@ function build() {
     const excerpt = m.excerpt || (post.paragraphs[0] ? post.paragraphs[0].slice(0, 110) + '……' : '');
 
     return `      <!-- 文章卡片 ${idx + 1} -->
-      <article class="essay-card">
+      <article class="essay-card" onclick="openArticle(${idx})">
         <div class="essay-meta-row">
           <span class="essay-term-tag">${termTag}</span>
           <span>${monthTag}</span>
@@ -155,14 +155,14 @@ function build() {
         <h3 class="essay-title">
           <a href="/posts/${slug}.html" onclick="if(!event.ctrlKey && !event.metaKey){event.preventDefault(); openArticle(${idx});}">${m.title}</a>
         </h3>
-        <p class="essay-excerpt" onclick="openArticle(${idx})">
+        <p class="essay-excerpt">
           ${excerpt}
         </p>
         <div class="essay-footer">
           <span>阅读全文约 ${readTime} 分钟 · 字数 ${wordCount}</span>
           <div style="display: inline-flex; align-items: center; gap: 10px;">
-            <a href="/posts/${slug}.html" class="read-action-link" style="font-size: 0.85rem; color: var(--ink-light); text-decoration: none;" title="新标签页独立长卷阅读">单页 ↗</a>
-            <span class="read-action-link" onclick="openArticle(${idx})" style="cursor: pointer;">展卷细读 →</span>
+            <a href="/posts/${slug}.html" class="read-action-link" onclick="event.stopPropagation();" style="font-size: 0.85rem; color: var(--ink-light); text-decoration: none;" title="新标签页独立长卷阅读">单页 ↗</a>
+            <span class="read-action-link" style="cursor: pointer;">展卷细读 →</span>
           </div>
         </div>
       </article>`;

@@ -182,6 +182,11 @@
     padding: 0;
   }
 
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
   body {
     background: var(--bg);
     color: var(--ink-dark);
@@ -694,8 +699,20 @@
     transition: color 0.2s ease;
   }
 
-  .essay-card:hover .essay-title {
+  .essay-title a {
+    color: inherit;
+    text-decoration: none;
+    display: inline;
+    transition: color 0.2s ease;
+  }
+
+  .essay-card:hover .essay-title,
+  .essay-card:hover .essay-title a {
     color: var(--seal-red);
+  }
+
+  .essay-title a:hover {
+    color: var(--seal-red-hover);
   }
 
   .essay-excerpt {
