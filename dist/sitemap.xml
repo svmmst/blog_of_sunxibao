@@ -2,115 +2,121 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://740808.xyz/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://740808.xyz/about</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://740808.xyz/posts/anqiu-wenhe-jiapu</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://740808.xyz/posts/tangye-tuhe-manji</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://740808.xyz/posts/ibm-enterprise-ai-solution</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://740808.xyz/posts/shenzhen-apec-ganhuai</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://740808.xyz/posts/tangdaowan-shiwunian</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://740808.xyz/posts/zhangjialou-fenglin</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://740808.xyz/posts/shenjiang-qiujia</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://740808.xyz/posts/tilanqiao-chongfang</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://740808.xyz/posts/zhaihuai-zufu</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://740808.xyz/posts/jielongcun-manxing</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://740808.xyz/posts/bansheng-lvhen</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://740808.xyz/posts/caotang-xiaozhao</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://740808.xyz/posts/yingwu-guaibao</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://740808.xyz/posts/wangluo-anjia</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://740808.xyz/posts/yancha-manji</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://740808.xyz/posts/taoqian-heju</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://740808.xyz/posts/jiezu-guishan</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://740808.xyz/privacy</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
