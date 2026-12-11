@@ -60,19 +60,54 @@ function sanitizeMetaText(str) {
     .trim();
 }
 
+function renderParagraphToHtml(p) {
+  const trimmed = p.trim();
+  if (!trimmed) return '';
+
+  // 1. 处理图片语法
+  const imgMatch = trimmed.match(/^!\[(.*?)\]\((.*?)\)$/);
+  if (imgMatch) {
+    const alt = imgMatch[1];
+    const src = imgMatch[2];
+    return `<figure class="article-figure"><img src="${src}" alt="${alt}" loading="lazy">${alt ? `<figcaption>▲ ${alt}</figcaption>` : ''}</figure>`;
+  }
+
+  // 2. 处理分割线 (--- 或 ___ 或 ***)
+  if (/^(\-{3,}|_{3,}|\*{3,})$/.test(trimmed)) {
+    return `<hr class="article-hr">`;
+  }
+
+  // 3. 处理 Markdown 标题 (#, ##, ###, ####)
+  const headingMatch = trimmed.match(/^#{1,6}\s*(.*)$/);
+  if (headingMatch) {
+    const titleText = headingMatch[1].replace(/\*\*(.*?)\*\*/g, '$1');
+    return `<h3 class="article-section-title">${titleText}</h3>`;
+  }
+
+  // 4. 处理篇章序号小标题 (如 "一、...", "二、...", "其一：...") 赋予优雅的书法小标题样式
+  if (/^(第[一二三四五六七八九十]+[卷章节部分]|其[一二三四五六七八九十]：|[一二三四五六七八九十]+、)\s*.*$/.test(trimmed) && trimmed.length < 50) {
+    return `<h3 class="article-section-title">${trimmed}</h3>`;
+  }
+
+  // 5. 处理引用块 (> quote)
+  if (trimmed.startsWith('>')) {
+    const quoteText = trimmed.replace(/^>\s*/, '');
+    return `<blockquote>${quoteText}</blockquote>`;
+  }
+
+  // 6. 处理普通正文段落（内嵌代码与加粗）
+  let safeP = trimmed
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+
+  return `<p>${safeP}</p>`;
+}
+
 function renderPostContentHtml(paragraphs) {
-  return paragraphs.map(p => {
-    const trimmed = p.trim();
-    const imgMatch = trimmed.match(/^!\[(.*?)\]\((.*?)\)$/);
-    if (imgMatch) {
-      const alt = imgMatch[1];
-      const src = imgMatch[2];
-      return `      <figure class="article-figure"><img src="${src}" alt="${alt}" loading="lazy">${alt ? `<figcaption>▲ ${alt}</figcaption>` : ''}</figure>`;
-    }
-    // 处理行内代码 `code`
-    const safeP = trimmed.replace(/`([^`]+)`/g, '<code>$1</code>');
-    return `      <p>${safeP}</p>`;
-  }).join('\n');
+  return paragraphs
+    .map(renderParagraphToHtml)
+    .filter(Boolean)
+    .join('\n');
 }
 
 function build() {
@@ -168,21 +203,13 @@ function build() {
       </article>`;
   }).join('\n\n');
 
-  // 2. 生成弹窗数据 JSON (支持 Markdown 图片语法自动装裱为宣纸画框)
+  // 2. 生成弹窗数据 JSON (支持 Markdown 语法与实景小照自动装裱为宣纸画框)
   const essaysData = posts.map(post => ({
     title: post.meta.title,
     slug: post.meta.slug,
     date: post.meta.date,
     category: `${post.meta.category} · 约 ${post.meta.word_count || post.bodyRaw.replace(/\s+/g, '').length} 字`,
-    content: post.paragraphs.map(p => {
-      const imgMatch = p.match(/^!\[(.*?)\]\((.*?)\)$/);
-      if (imgMatch) {
-        const alt = imgMatch[1];
-        const src = imgMatch[2];
-        return `<figure class="article-figure"><img src="${src}" alt="${alt}" loading="lazy">${alt ? `<figcaption>▲ ${alt}</figcaption>` : ''}</figure>`;
-      }
-      return p;
-    })
+    content: post.paragraphs.map(renderParagraphToHtml).filter(Boolean)
   }));
 
   // 3. 读取首页模板并替换占位符
