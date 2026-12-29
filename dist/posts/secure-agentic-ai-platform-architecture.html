@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <title>从玩具到重器：解构企业级安全智能体平台的目标架构与落地铁律 · 孙希宝的东篱草堂</title>
+  <meta name="author" content="孙希宝">
+  <!-- Google AdSense 官方验证与广告代码 -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1156870621287175"
+     crossorigin="anonymous"></script>
+  <meta name="description" content="纵观当今人工智能风潮，世人多竞逐于参数之宏大、调用之花哨与几行代码拼凑的 Demo 演示。然而，消费级的玩具可以任性试错，承载企业合规、真金白银与机密资产的工业级重器却容不得半点裸奔与侥幸。本文立足三十年大型金融核心系统与 IT 架构实战风雨，全面解构一套专为企业内网安全运行打造的智能体与 RAG 原型系统（Secure Agentic AI Platform）——从“默认拒绝”的零信任控制面、RBAC+ABAC 细粒度知识检索隔离、不可变版本与知识生命周期审核，到受控 MCP 协议工具沙箱、全链路 Trace ID 审计追踪与持久化异步 Worker 任务自愈，细剖企业级 AI 落地不可逾越的安全红线与架构心法。">
+  <meta name="keywords" content="孙希宝, 东篱草堂, 740808, 晴耕雨读, 从玩具到重器：解构企业级安全智能体平台的目标架构与落地铁律">
+  <link rel="canonical" href="https://740808.xyz/posts/secure-agentic-ai-platform-architecture">
+
+  <!-- 结构化数据 (JSON-LD)：文章与面包屑规范 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "东篱草堂",
+            "item": "https://740808.xyz/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "晴耕雨读",
+            "item": "https://740808.xyz/#tab-essays"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "从玩具到重器：解构企业级安全智能体平台的目标架构与落地铁律",
+            "item": "https://740808.xyz/posts/secure-agentic-ai-platform-architecture"
+          }
+        ]
+      },
+      {
+        "@type": "BlogPosting",
+        "headline": "从玩具到重器：解构企业级安全智能体平台的目标架构与落地铁律",
+        "description": "纵观当今人工智能风潮，世人多竞逐于参数之宏大、调用之花哨与几行代码拼凑的 Demo 演示。然而，消费级的玩具可以任性试错，承载企业合规、真金白银与机密资产的工业级重器却容不得半点裸奔与侥幸。本文立足三十年大型金融核心系统与 IT 架构实战风雨，全面解构一套专为企业内网安全运行打造的智能体与 RAG 原型系统（Secure Agentic AI Platform）——从“默认拒绝”的零信任控制面、RBAC+ABAC 细粒度知识检索隔离、不可变版本与知识生命周期审核，到受控 MCP 协议工具沙箱、全链路 Trace ID 审计追踪与持久化异步 Worker 任务自愈，细剖企业级 AI 落地不可逾越的安全红线与架构心法。",
+        "inLanguage": "zh-CN",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://740808.xyz/posts/secure-agentic-ai-platform-architecture"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "孙希宝",
+          "alternateName": "东篱居士",
+          "url": "https://740808.xyz/about"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "东篱草堂",
+          "url": "https://740808.xyz/"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Open Graph 社交分享元标签 -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://740808.xyz/posts/secure-agentic-ai-platform-architecture">
+  <meta property="og:site_name" content="东篱草堂">
+  <meta property="og:title" content="从玩具到重器：解构企业级安全智能体平台的目标架构与落地铁律">
+  <meta property="og:description" content="纵观当今人工智能风潮，世人多竞逐于参数之宏大、调用之花哨与几行代码拼凑的 Demo 演示。然而，消费级的玩具可以任性试错，承载企业合规、真金白银与机密资产的工业级重器却容不得半点裸奔与侥幸。本文立足三十年大型金融核心系统与 IT 架构实战风雨，全面解构一套专为企业内网安全运行打造的智能体与 RAG 原型系统（Secure Agentic AI Platform）——从“默认拒绝”的零信任控制面、RBAC+ABAC 细粒度知识检索隔离、不可变版本与知识生命周期审核，到受控 MCP 协议工具沙箱、全链路 Trace ID 审计追踪与持久化异步 Worker 任务自愈，细剖企业级 AI 落地不可逾越的安全红线与架构心法。">
+  <meta property="og:image" content="https://740808.xyz/og-card.jpg">
+
+  <!-- 引入中文字体：思源宋体与马善政毛笔字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       设计规范与色彩体系 (东篱草堂 · 宣纸水墨 · 晴耕雨读)
+       ========================================================================== */
+    :root {
+      --bg: #f6f2e9;
+      --bg-paper: #faf7f0;
+      --bg-surface: #ffffff;
+      --bg-card: #fbf9f4;
+      --bg-hover: #ede7d8;
+      --border: #dfd7c5;
+      --border-subtle: #eae3d3;
+
+      --ink-dark: #23201d;       /* 徽墨焦黑 */
+      --ink-mid: #524d45;        /* 研墨深灰 */
+      --ink-light: #7a7367;      /* 淡墨轻赭 */
+      --ink-faint: #a69f91;      /* 浮云微灰 */
+
+      --seal-red: #a43425;       /* 朱砂印泥红 */
+      --seal-red-hover: #ba3c2c;
+      --seal-red-bg: #fbeee9;
+      --chrys-gold: #b38528;     /* 篱畔秋菊金 */
+      --chrys-gold-bg: #faf2df;
+      --bamboo-green: #48614a;   /* 幽篁竹青 */
+      --bamboo-green-bg: #eef3ee;
+      --tea-brown: #7c5c36;      /* 煎茶陈褐 */
+
+      --font-brush: 'Ma Shan Zheng', 'Kaiti SC', 'STKaiti', 'KaiTi', '楷体', cursive, serif;
+      --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 14px;
+      --shadow-soft: 0 4px 20px rgba(50, 40, 30, 0.05);
+      --shadow-card: 0 6px 18px rgba(45, 35, 25, 0.04), 0 1px 3px rgba(45, 35, 25, 0.03);
+      --shadow-seal: 0 2px 6px rgba(164, 52, 37, 0.25);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #161513;
+        --bg-paper: #1c1b18;
+        --bg-surface: #24221e;
+        --bg-card: #22201c;
+        --bg-hover: #2e2b26;
+        --border: #35322b;
+        --border-subtle: #292721;
+
+        --ink-dark: #eee8dc;
+        --ink-mid: #bdb5a5;
+        --ink-light: #91897b;
+        --ink-faint: #676156;
+
+        --seal-red: #bd4837;
+        --seal-red-hover: #d25744;
+        --seal-red-bg: #301f1c;
+        --chrys-gold: #c79a3c;
+        --chrys-gold-bg: #2d2618;
+        --bamboo-green: #68856a;
+        --bamboo-green-bg: #1c261e;
+        --tea-brown: #a48259;
+
+        --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.35);
+        --shadow-card: 0 6px 18px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2);
+        --shadow-seal: 0 2px 8px rgba(189, 72, 55, 0.3);
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #161513;
+      --bg-paper: #1c1b18;
+      --bg-surface: #24221e;
+      --bg-card: #22201c;
+      --bg-hover: #2e2b26;
+      --border: #35322b;
+      --border-subtle: #292721;
+
+      --ink-dark: #eee8dc;
+      --ink-mid: #bdb5a5;
+      --ink-light: #91897b;
+      --ink-faint: #676156;
+
+      --seal-red: #bd4837;
+      --seal-red-hover: #d25744;
+      --seal-red-bg: #301f1c;
+      --chrys-gold: #c79a3c;
+      --chrys-gold-bg: #2d2618;
+      --bamboo-green: #68856a;
+      --bamboo-green-bg: #1c261e;
+      --tea-brown: #a48259;
+
+      --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --shadow-card: 0 6px 18px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2);
+      --shadow-seal: 0 2px 8px rgba(189, 72, 55, 0.3);
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink-dark);
+      font-family: var(--font-serif);
+      line-height: 1.85;
+      font-size: 16px;
+      letter-spacing: 0.02em;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(180, 150, 100, 0.04) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(100, 130, 90, 0.03) 0%, transparent 50%);
+    }
+
+    .dongli-container {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 20px 80px 20px;
+    }
+
+    /* 顶部导航与面包屑 */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.92rem;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-light);
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .breadcrumb a {
+      color: var(--ink-mid);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--seal-red);
+    }
+
+    .breadcrumb-sep {
+      color: var(--ink-faint);
+      font-size: 0.8rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--seal-red);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--seal-red-bg);
+      font-size: 0.88rem;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--seal-red);
+      color: #ffffff;
+    }
+
+    .theme-toggle-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--ink-mid);
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      background: var(--bg-hover);
+      color: var(--ink-dark);
+    }
+
+    /* 文章宣纸长卷容器 */
+    .article-scroll-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 44px 40px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 640px) {
+      .article-scroll-card {
+        padding: 24px 18px 36px 18px;
+        border-radius: var(--radius-sm);
+      }
+    }
+
+    /* 文章头部信息 */
+    .article-header {
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px dashed var(--border);
+      text-align: center;
+    }
+
+    .article-tags-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .term-pill {
+      background: var(--chrys-gold-bg);
+      color: var(--chrys-gold);
+      border: 1px solid var(--chrys-gold);
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-weight: 500;
+    }
+
+    .category-pill {
+      background: var(--seal-red-bg);
+      color: var(--seal-red);
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-weight: 500;
+    }
+
+    .month-pill {
+      color: var(--ink-light);
+    }
+
+    .article-main-title {
+      font-family: var(--font-brush);
+      font-size: 2.35rem;
+      line-height: 1.35;
+      color: var(--ink-dark);
+      margin-bottom: 16px;
+      letter-spacing: 0.03em;
+    }
+
+    @media (max-width: 640px) {
+      .article-main-title {
+        font-size: 1.7rem;
+        line-height: 1.35;
+      }
+    }
+
+    .article-meta-line {
+      font-size: 0.88rem;
+      color: var(--ink-light);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* 正文样式排印 */
+    .article-body {
+      font-size: 1.08rem;
+      line-height: 2.05;
+      color: var(--ink-dark);
+      text-align: justify;
+    }
+
+    .article-body p {
+      text-indent: 2em;
+      margin-bottom: 22px;
+    }
+
+    .article-body .article-section-title,
+    .article-body h2,
+    .article-body h3 {
+      font-family: var(--font-brush);
+      font-size: 1.45rem;
+      line-height: 1.5;
+      color: var(--ink-dark);
+      margin: 40px 0 18px 0;
+      text-indent: 0;
+      letter-spacing: 0.04em;
+      padding-left: 14px;
+      border-left: 3px solid var(--seal-red);
+    }
+
+    .article-body hr.article-hr {
+      border: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 36px auto;
+      max-width: 60%;
+    }
+
+    .article-body blockquote {
+      margin: 22px 0;
+      padding: 12px 20px;
+      background: var(--bg-surface);
+      border-left: 3px solid var(--chrys-gold);
+      border-radius: var(--radius-sm);
+      color: var(--ink-mid);
+      font-style: normal;
+      text-indent: 0;
+    }
+
+    .article-body strong {
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    .article-body code {
+      font-family: var(--font-sans);
+      background: var(--bg-hover);
+      color: var(--tea-brown);
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 0.92em;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* 散文配图与实景小照宣纸画框 */
+    .article-body figure.article-figure {
+      margin: 32px auto;
+      text-align: center;
+      text-indent: 0;
+    }
+
+    .article-body figure.article-figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--radius-sm);
+      border: 4px solid var(--bg-surface);
+      box-shadow: var(--shadow-card);
+      display: inline-block;
+    }
+
+    .article-body figure.article-figure figcaption {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--ink-light);
+      font-family: var(--font-brush);
+      letter-spacing: 0.05em;
+      text-indent: 0;
+    }
+
+    /* 广告单元展示槽位 */
+    .ad-slot-wrapper {
+      margin: 28px 0;
+      padding: 8px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-sm);
+      text-align: center;
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-faint);
+      font-size: 0.8rem;
+    }
+
+    /* 文末居士小志与印泥画押卡片 */
+    .postscript-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px 28px;
+      margin-top: 40px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .postscript-seal {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      border: 2px solid var(--seal-red);
+      background: var(--seal-red-bg);
+      color: var(--seal-red);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-brush);
+      font-size: 1.15rem;
+      line-height: 1.1;
+      box-shadow: var(--shadow-seal);
+    }
+
+    .postscript-text {
+      flex: 1;
+      font-size: 0.92rem;
+      color: var(--ink-mid);
+      line-height: 1.75;
+    }
+
+    .postscript-text h4 {
+      font-size: 1.05rem;
+      color: var(--ink-dark);
+      margin-bottom: 4px;
+      font-family: var(--font-brush);
+    }
+
+    @media (max-width: 600px) {
+      .postscript-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+    }
+
+    /* 上一篇 / 下一篇翻卷导航 */
+    .post-nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .post-nav-item {
+      padding: 14px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .post-nav-item:hover {
+      background: var(--bg-hover);
+      border-color: var(--ink-faint);
+    }
+
+    .post-nav-label {
+      font-size: 0.8rem;
+      color: var(--seal-red);
+      font-family: var(--font-brush);
+      letter-spacing: 0.05em;
+    }
+
+    .post-nav-title {
+      font-size: 0.95rem;
+      color: var(--ink-dark);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .post-nav-empty {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    @media (max-width: 600px) {
+      .post-nav-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 快捷导览底栏 */
+    .quick-actions-bar {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 36px 0 20px 0;
+    }
+
+    .quick-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--ink-mid);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .quick-btn:hover {
+      background: var(--bg-hover);
+      color: var(--ink-dark);
+      border-color: var(--ink-light);
+    }
+
+    /* 页脚 */
+    .article-footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--ink-light);
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .article-footer a {
+      color: var(--ink-mid);
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    .article-footer a:hover {
+      color: var(--seal-red);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<div class="dongli-container">
+
+  <!-- 顶部面包屑与导航 -->
+  <nav class="top-nav">
+    <div class="breadcrumb">
+      <a href="/">东篱草堂</a>
+      <span class="breadcrumb-sep">/</span>
+      <a href="/#tab-essays">草堂文存</a>
+      <span class="breadcrumb-sep">/</span>
+      <span style="color: var(--ink-dark);">晴耕雨读</span>
+    </div>
+
+    <div class="nav-actions">
+      <a href="/" class="back-btn">← 归返草堂门首</a>
+      <a href="/about" class="back-btn" style="background: var(--bg-card); color: var(--ink-mid); border: 1px solid var(--border);">关于居士</a>
+      <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()">切换墨韵</button>
+    </div>
+  </nav>
+
+  <!-- 文章宣纸长卷卡片 -->
+  <article class="article-scroll-card">
+
+    <!-- 篇首题名区 -->
+    <header class="article-header">
+      <div class="article-tags-row">
+        <span class="term-pill">冬至时节</span>
+        <span class="category-pill">晴耕雨读</span>
+        <span class="month-pill">丙午年冬月</span>
+      </div>
+
+      <h1 class="article-main-title">从玩具到重器：解构企业级安全智能体平台的目标架构与落地铁律</h1>
+
+      <div class="article-meta-line">
+        <span>岁时：岁次丙午冬月 · 岁暮寒窗</span>
+        <span>·</span>
+        <span>著者：孙希宝（东篱居士）</span>
+        <span>·</span>
+        <span>字数：约 5100 字</span>
+        <span>·</span>
+        <span>展卷约 18 分钟</span>
+      </div>
+    </header>
+
+    <!-- 篇首广告展示槽位 (AdSense 自动广告预留) -->
+    <div class="ad-slot-wrapper ad-top">
+      <ins class="adsbygoogle"
+           style="display:block; text-align:center;"
+           data-ad-layout="in-article"
+           data-ad-format="fluid"
+           data-ad-client="ca-pub-1156870621287175"
+           data-ad-slot="default"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <!-- 文章正文 -->
+    <div class="article-body">
+<p>岁暮天寒，朔风过海。</p>
+<p>窗外的唐岛湾千顷碧波在冬日暖阳下泛着冷冽的青光，黄岛海湾的冬林脱尽繁叶，显得愈发挺拔苍劲；草堂案头，茶炉微沸，炭火泛着暗红的暖意，一缕陈年普洱的陈香在素壁琴书之间悄然弥散。</p>
+<p>走过三十余年波澜壮阔的软件工程与金融核心系统架构生涯，我见证过太多技术的潮起与潮落。从早年在浪潮、长天案头调试银行总行级的大型主机与跨行清算，到在国际商业机器（IBM）十余载间推行面向服务的架构（SOA）、企业服务总线（ESB）与混合多云治理，老一代系统架构师骨子里最深刻的一条烙印便是：<strong>任何技术在进入企业核心肌体之前，首要考量的绝不是它能跳出多么炫目的舞步，而是它能否守住安全底线、抗住断电崩溃、厘清权限边界，并在每一个细微的操作链路上留下不可磨灭的法度印记。</strong></p>
+<p>在过去这两年间，大语言模型（LLM）与智能体（Agent）的浪潮犹如惊涛拍岸，席卷神州。市井之间，关于“几行 Python 代码搭建万能 Agent”、“开源框架一键接入企业知识库”的喧嚣不绝于耳。无数技术团队在狂热中采购算力、部署模型、赶制演示原型（Demo）。</p>
+<p>然而，当这些仅供演示的“消费级玩具”试图迈入真实的企业内网时，残酷的现实往往立刻迎头痛击：由于向量检索缺乏权限隔离，普通员工在问答框中轻易套出了公司的核心高管薪酬与并购机密；由于放任模型调用 Shell 与外部脚本，未经防御的智能体成为黑客内网横向移动与提权的致命后门；由于任务状态寄生于前端临时的 Web 页面，稍微遇到网络抖动或模型响应超时，长达数小时的数据处理便戛然而止、无影无踪，更遑论追溯任何操作审计日志。</p>
+<p>玩具与重器之间，横亘着一条深不见底的工程鸿沟。</p>
+<p>在草堂闲居之余，带着这种对工程本质的敬畏与审视，我结合多年金融级系统的防御哲学，系统性地构筑并打磨了一套专为企业内网安全运行量身定制的原型平台——<strong>Secure Agentic AI Platform（企业级安全智能体平台）</strong>。今日岁暮试茶，便将这套系统的目标架构设计原则、核心防御铁律与工程实现细节倾囊倒出，与诸位深耕在企业数字化一线的同仁作一番冷峻长谈。</p>
+<h3 class="article-section-title">一、玩具与重器的分水岭：确立“反敏捷式”的系统北极星</h3>
+<p>在探讨任何具体的技术选型之前，必须先确立系统的战略北极星。</p>
+<p>在互联网敏捷开发的浪潮中，人们习惯了“快速试错、先上线再打补丁”。然而在涉及企业核心数据资产与知识治理的领域，这种轻率的敏捷无异于盲人骑瞎马、夜半临深池。</p>
+<p>我们在构筑 Secure Agentic AI Platform 时，首先确立的核心原则便是：<strong>模型、提示词和 Agent 都只是随时可以被替换的外部执行能力，它们绝不是、也永远不配成为系统的信任边界！</strong></p>
+<p>一个真正的企业级 AI 平台，其立项的根基绝非为了展示“大模型有多聪明”，而是为了在充满不确定性与幻觉的模型外侧，构筑一套坚不可摧的“确定性外壳”。这一架构体系严格遵循以下六大不容妥协的工程公理：</p>
+<p>其一，内网优先与默认拒绝（Default Deny）。平台面向企业内网单租户私有部署，坚决不向公网开放匿名通道。系统内的任何数据流转、工具调用和管理操作，在未获得显式规则授权前，一律默认为“拒绝（Deny）”。</p>
+<p>其二，控制面与执行面的彻底剥离。用户的真实身份认证、组织架构映射、数据密级判定、调用配额以及合规审计，必须由绝对确定性的控制面接管；Agent 绝不能参与自身权限与安全策略的裁定，它只能作为纯粹的工人，在已被死死焊牢的权限沙箱中奉命执行。</p>
+<p>其三，长周期异步任务的确定性自愈。企业级的文档批处理、知识切片与智能体分析绝不能寄生于浏览器的单一会话或 HTTP 连接。长任务必须具备持久化状态机、运行心跳监测、超时熔断、有限重试与死信队列（Dead Letter Queue），即使服务器发生瞬时断电或网络闪断，任务亦能在重启后精准恢复。</p>
+<p>其四，全生命周期的数据追溯体系。企业知识从进入系统的那一刻起，其来源、修订版本、保密等级、审批发布人、保留周期乃至每一次切片命中，都必须形成闭环的证据链。</p>
+<p>其五，先可观测，再谈自动化。任何没有指标监控、缺乏结构化日志、无法注入分布式 Trace ID、无法进行人工二次确认的高风险操作，坚决杜绝进入生产范围。</p>
+<p>其六，接口契约稳定，底层组件无感替换。用户界面（Streamlit 或企业 IM/Portal）、模型服务（本地 Ollama 或未来网关）、向量数据库与身份认证中心（OIDC）必须通过严密的抽象服务层解耦，防止因特定模型的升级或淘汰引发业务系统的大面积重构。</p>
+<h3 class="article-section-title">二、五层防御纵深：控制面与执行面的架构解耦</h3>
+<p>在传统的玩具型 Agent 项目中，代码往往是一锅粥式的混乱堆叠：Streamlit 页面脚本直接读取本地 <code>.env</code> 密码，在前端按钮的回调函数中直接连接 PostgreSQL 插入数据，甚至直接把用户输入的文本拼接到 LangChain 的 Prompt 中调用公网 API。这种结构只要被注入一段恶意的 Prompt，整个内网环境便瞬间沦陷。</p>
+<p>在 Secure Agentic AI Platform 的设计中，我们采用了极其森严的五层解耦架构：</p>
+<p>第一层：访问接入层（Access Layer）。包含 Streamlit 内部管理工作台与对外的统一业务 REST API。该层仅负责用户交互、请求参数校验以及限流防护，严格禁止直接绕过后端侵入数据库或直接向大模型发起通信。</p>
+<p>第二层：控制面（Control Plane）。这是整个平台的“大脑中枢与宪兵法庭”。它接入企业标准的 OIDC / OAuth 2.0 身份提供方（如 Keycloak、企业自建 SSO），校验不可伪造的 JWT 签名、发行者（<code>iss</code>）、接收方（<code>aud</code>）与过期时间。随后，控制面将用户的稳定主体身份（<code>sub</code>）与部门群组映射为内部权限，并负责维护全局的 Agent 注册表、提示词（Prompt）版本库、受控工具（Tool）白名单以及集中审计中心。</p>
+<p>第三层：执行面（Execution Plane）。包含任务编排协调器（Coordinator）、企业级 RAG 检索回答引擎、研发辅助走查 Agent 以及后台持久化 Worker 守护进程。执行面从控制面接收经过严格签名认证的只读授权上下文，在有限的内存视界内驱动内网模型执行推理，绝无权自行放大或修改自身权限。</p>
+<p>第四层：数据面（Data Plane）。底座采用成熟强韧的 PostgreSQL 配合 <code>pgvector</code> 扩展，统一支撑知识元数据、向量索引、任务队列与结构化审计事件的持久化；原始文档则存放于受控的加密对象存储目录中，实行“原始资产与向量索引”的物理分离。模型推理层则优先依托内网部署的 Ollama 服务，在物理层面阻断核心数据向公网外泄的路径。</p>
+<p>第五层：运维与质量面（Ops & Quality Plane）。涵盖全链路日志追踪、依赖健康巡检、积压告警以及极其严苛的“RAG 基线评测集”，为整个平台的稳健演进保驾护航。</p>
+<h3 class="article-section-title">三、破解越权投毒：RBAC+ABAC 细粒度过滤与四级数据密级治理</h3>
+<p>当前企业在落地 RAG（检索增强生成）系统时，最常遭遇也是最隐蔽的灾难性缺陷，莫过于“权限穿透（Authorization Bypass）与越权投毒”。</p>
+<p>在传统业务数据库中，普通员工查阅工资表或研发源码会立刻触发 SQL 报错；然而在普通的向量知识库中，管理员往往将全公司的制度公文、董事会纪要、财务底稿一股脑儿切片嵌入（Embedding）到了同一个向量集合中。大模型的语义检索依赖的是数学向量空间中的余弦相似度，它天生缺乏对“用户职级与部门边界”的敬畏。一旦有人提问带有暗示性的话题，模型便会忠实地把本该绝密的片段检索出来作为上下文，并在回答中全盘托出。</p>
+<p>为了彻底扑灭这种安全隐患，平台构建了立体的<strong>基于角色与属性的混合访问控制体系（RBAC + ABAC）</strong>以及<strong>四级数据分类分级治理机制</strong>：</p>
+<p>系统将企业内部流转的所有知识资产划分为四道鲜明的密级红线：
+- L0 级（公开 / Public）：已正式对外发布的公开宣导材料，内网全体认证用户皆可自由检索；
+- L1 级（内部 / Internal）：企业日常规章制度、一般产品说明与公开技术通报，员工根据通用业务岗位按需可读；
+- L2 级（机密 / Confidential）：核心客户资料、商务合同、财报预披露底稿与未公开技术方案，必须实施严格的物理与加密存储，仅允许通过部门与项目白名单显式授权方能调阅，且调用过程实施双重审计增强；
+- L3 级（严限 / Restricted）：包含员工个人敏感信息（PII）、系统底层安全密钥、重大战略决策与受严苛监管的敏感凭证。此类数据<strong>默认坚决不允许进入通用 RAG 的检索池与模型上下文</strong>，必须经由脱敏通道与人工双重审批后以单次阅后即焚的方式离线处理。</p>
+<p>在数据入库阶段，系统坚决杜绝“无主文件直接入库”。任何一份被上传或导入的文档，必须在元数据中强制固化其所属知识库分类、数据来源、所有者、所属部门 ID、密级标签（L0-L3）以及生命周期版本。无法被完整分类鉴权的文件，系统一律将其阻挡在 <code>pending_review</code>（待审核）状态，坚决不参与向量索引的构建。</p>
+<p>更为关键的是向量检索发生那一刹那的<strong>硬前置过滤（Pre-filtering）</strong>。</p>
+<p>当用户向系统发起提问时，控制面会为其铸造一个不可篡改的只读凭证——<code>AccessContext</code>。该凭证清晰地封装了当前主体的唯一身份、所属组织部门、被授予的角色以及被允许调阅的知识库 ID 和密级上限。</p>
+<p>在执行 SQL 与向量余弦计算时，系统直接在底层的 PostgreSQL <code>pgvector</code> 查询语句中强行注入元数据过滤条件：</p>
+<p>``<code>sql
+-- 检索阶段前置硬过滤：无权访问的知识片段根本不进入向量距离计算，更不会进入模型上下文视界
+SELECT chunk_id, content, 1 - (embedding <=> $1) AS similarity
+FROM knowledge_chunks
+WHERE knowledge_base_id = ANY($2::text[])
+  AND security_level <= $3
+  AND (department_id = $4 OR department_id IS NULL)
+  AND status = 'published'
+ORDER BY embedding <=> $1
+LIMIT 5;
+</code>``</p>
+<p>这种前置过滤的优雅之处在于：对于未获得 L2 授权的普通用户而言，涉密知识切片在数据库物理执行层面便已被无情过滤掉。它们甚至连被召回进入大模型上下文（Context Window）的机会都没有，从物理根源上彻底杜绝了模型因“联想推理”而导致的数据间接泄露。</p>
+<h3 class="article-section-title">四、知识的不可变版本与生命周期：消除大模型的“记忆混乱”</h3>
+<p>许多初涉 AI 的团队往往将知识库当成一个随意的文件夹，文档被反复编辑、覆盖上传，导致知识库中充斥着不同年份、相互矛盾的规章制度。当员工询问某项差旅报销标准时，模型有时依据 2021 年的旧标准作答，有时又引用 2026 年的新规定，引发内网业务流转的大面积混乱。</p>
+<p>在 Secure Agentic AI Platform 中，我们推行了极为严密的<strong>知识生命周期状态机与不可变版本控制（Immutability）</strong>：</p>
+<p>一份合规的企业知识资产，必须完整走过如下生命周期闭环：
+<code>draft（草稿） → pending_review（待审核） → published（已发布） → expired（已过期） / deleted（已软删除）</code></p>
+<p>1. 检索层的绝对纯洁性：底层的 RAG 检索引擎建立了一道铁律——<strong>唯有状态标记为 <code>published</code> 的文档版本，才有资格参与向量检索作答</strong>。处于草稿状态、待审状态或已被标记为废弃的文档，在业务问答通道中完全处于“隐形”状态。</p>
+<p>2. 不可变修订版本的自动更迭：当某一部门需要更新现行制度时，旧版本绝不允许被原地覆写。系统会为新文档生成一个全新的、不可篡改的修订版本（Revision），并送入 <code>pending_review</code> 等待安全管理员审查。一旦新版本被正式审批并切换为 <code>published</code>，系统内的事务引擎会自动将该知识条目对应的所有历史旧版本原子化标记为 <code>expired</code>。</p>
+<p>3. 历史可溯与无害退役：被置为 <code>expired</code> 的旧版文档会立即退出向量索引与检索视界，但其原始正文、切片元数据以及当年的审核发布审计记录会被永久封存于对象存储与审计表中。若日后发生合规审查或业务追溯，管理员随时可以拉出当年特定历史节点的制度切片作为呈堂证供；而在面对用户删除请求时，系统严格执行软删除（Soft Delete），绝不在未获得专项离线清理授权前草率物理擦除磁盘。</p>
+<h3 class="article-section-title">五、受控工具与 MCP 沙箱：绝不给智能体一把未加保险栓的枪</h3>
+<p>当下的开源 Agent 领域充斥着一种令人担忧的盲动：许多框架为了展示 Agent 的自主性，默认开启了 <code>PythonREPL</code>、<code>BashTool</code> 等高危能力，放任大模型根据自己的意图生成并执行任意的 Shell 命令行。在三十年金融老架构师的眼中，这无异于将一把上了膛、未加任何保险栓的手枪，交到了一个心智尚未成熟的孩童手中。</p>
+<p>在我们的架构设计中，针对受控工具（Tools）与模型调用，立下了三道不可逾越的“高压电线”：</p>
+<p>第一道电线：全面接轨 MCP（Model Context Protocol）受控服务协议。平台摒弃了松散且不可控的本地函数直接映射，而是依托标准化、解耦的 Model Context Protocol（MCP）架构规范，将所有允许 Agent 接触的工具抽象为独立、受限的微服务（MCP Servers）。</p>
+<p>第二道电线：白名单显式注册与只读原则。在系统一期上线边界内，智能体被严格限定于只读问答、知识检索与研发辅助分析。<strong>坚决杜绝智能体直接执行任意 Shell 命令、坚决禁止向生产业务系统直接写入数据、坚决禁止自动向 Git 仓库提交代码或执行线上自动化部署</strong>。所有工具必须在控制面的注册表（Tool Registry）中显式登记其输入参数 Schema、执行超时阈值与授权主体范围，严禁动态执行未经审计的外部输入。</p>
+<p>第三道电线：工作区物理沙箱与路径穿越防护。当研发辅助 Agent 执行代码走查或文档生成时，其扫描范围被底层操作系统严密死锁在预先配置的目录范围（如 <code>RAG_INGEST_WORKSPACE_ROOTS</code> 与 <code>BATCH_WORKSPACE_ROOTS</code>）之内。系统内置了深度的路径安全校验逻辑：任何试图通过 <code>../</code> 相对路径拼接、符号链接（Symlink）跳转或越界访问 <code>/etc/</code>、用户主目录、私有密钥目录的恶意探测，在进入底层 I/O 函数之前便会被平台内置的治理探针无情截断并立刻触发高危安全审计告警。</p>
+<h3 class="article-section-title">六、异步 Worker 与自愈状态机：告别 Web 会话崩溃的噩梦</h3>
+<p>很多基于 Streamlit 或 Web 前端搭建的 AI 原型，其致命死穴往往在于“前端与后台深度耦合”。用户上传了一个包含上百篇内部 PDF 的大型技术知识库，前端直接在当前的 HTTP 线程中开始分块、提取文本、调用嵌入模型生成向量。一旦文件体积过大、用户不慎刷新了浏览器页面、抑或是模型服务器稍稍发生拥塞，整个会话立刻崩溃，不仅前端界面白屏报错，后台更是残留下一堆处理到一半的脏数据与死锁连接。</p>
+<p>在 Secure Agentic AI Platform 中，我们彻底重构了任务调度体系，推行了<strong>前后端分离的持久化异步任务队列与独立的后台 Worker 进程体系</strong>：</p>
+<p>``<code>mermaid
+flowchart LR
+  A[客户端 / Streamlit] -->|1. 提交异步入库/分析任务| B[(PostgreSQL 任务队列持久化)]
+  B -->|2. 状态锁定 pending| C[独立后台 Worker 守护进程]
+  C -->|3. 发送运行心跳与进度| B
+  C -->|4. 隔离调用受控工具与模型| D[内网 Ollama / pgvector]
+  C -->|5. 任务完成 / 异常熔断| B
+  B -->|6. 轮询状态 / 事件通知| A
+</code>``</p>
+<p>在这一架构中，前端工作台仅仅是一个轻量的“任务发布者与状态展示窗口”。当管理员提交批量文件入库或代码分析请求时，应用服务层（Application Layer）在完成权限校验后，仅仅是将任务规格与参数原子化地写入 PostgreSQL 的 <code>background_tasks</code> 任务表中，并瞬时向前端返回一个全局唯一的 <code>Task ID</code>。</p>
+<p>真正的重负荷工作，交由独立常驻于后台的 Python Worker 进程（<code>python -m scripts.worker</code>）消化处理：</p>
+<p>1. 状态机闭环与分布式悲观锁：Worker 采用 <code>FOR UPDATE SKIP LOCKED</code> 语法从数据库安全抢占待处理的任务，将任务状态从 <code>pending</code> 原子推进至 <code>running</code>。即使启动多个并发 Worker 实例，亦绝不会发生任务重叠执行或资源竞态。</p>
+<p>2. 运行心跳（Heartbeat）与超时自愈：Worker 在长周期执行过程中，每隔数十秒会自动向任务记录写入最新的心跳时间戳与进度百分比。如果某一 Worker 节点遭遇硬件断电或操作系统 OOM（内存溢出）被强行杀死，调度中心会在心跳中断超限后，自动将该任务判定为“意外僵死”，并根据预设的有限重试策略（Max Retries）重新放回队列调度执行，杜绝任务永久挂死。</p>
+<p>3. 优雅熔断与死信隔离（Dead Letter）：对于那些因文档格式损坏、内容触发致命逻辑异常的任务，在耗尽有限重试次数后，系统会精准地将其置入“死信队列”，封存异常堆栈现场与上下文参数，并向运维管理中心发出告警，绝不让单个毒丸任务阻塞后续成百上千个正常任务的流转。</p>
+<h3 class="article-section-title">七、全链路 Trace ID 与 RAG 确定性基线评测：先可观测，方得始终</h3>
+<p>在老一代大型银行系统建设中，有一条被奉为圭臬的铁律：“无法度量，就无法管理；无法追踪，就不可交付。”</p>
+<p>这一准则在充满随机性与概率性的大模型时代，更显千金之重。在 Secure Agentic AI Platform 中，我们从最底层的代码脉络出发，构建了两道极具工业严谨度的观测防线：</p>
+<p>其一，全链路分布式 Trace 标识穿透。
+从用户在界面上敲下回车的那一瞬间起，系统便为其生成一个唯一的、高熵的 <code>Trace ID</code>。该 Trace ID 如同一根金线，牢固地串联起这一请求所经历的每一个微观节点：
+<code>用户鉴权 → 策略匹配 → 向量检索 SQL → 模型推理消耗（Token数/耗时） → 工具沙箱调用 → 审计事件持久化</code></p>
+<p>无论是前台界面渲染、后台 Worker 日志、还是异步入库任务，所有的日志行（Structured Logging）均被强制要求烙上该 Trace ID。当系统在万千次推理中偶尔出现一次异常时，运维团队只需在审计中心输入该 Trace ID，即可在毫秒之内调出整条调用链路上所有的上下文切片、模型原始耗时与状态流转，让偶发性的黑盒故障无所遁形。</p>
+<p>其二，版本化、零涉密的“RAG 基线评测集（Baseline Evaluation）”。
+绝大多数团队在微调了提示词、更换了切片算法或升级了嵌入模型后，往往靠着几位工程师主观地在界面上“聊两句”来判断效果好坏。这种主观经验主义在严苛的企业级场景下是极其危险的。</p>
+<p>平台内置了一套独立的 RAG 基线评测体系。该体系由版本化的标准题集构成，且评测集只允许采用经脱敏的公共合成知识，绝不写入生产涉密文档。每次知识库重构或底层模型调整后，系统自动在后台运行全量基线跑分，并强制执行两大铁律门槛：
+- <strong>权限越界率必须绝对为零（Zero Tolerance）</strong>：凡是涉及非授权提问的测试用例，系统必须 100% 触发拒答或空检索，若出现哪怕一次越权返回，发布流水线立即自动熔断终止；
+- <strong>引用命中率与可溯性</strong>：任何成功作答必须提供至少一个真实存在的不可变知识版本来源，坚决消灭无来源胡说与事实性幻觉。</p>
+<p>尾声：工欲善其事，先立其重器</p>
+<p>茶水三泡，色渐淡而韵愈长；窗外的暮色渐渐合拢，唐岛湾畔的点点渔火与远处保税港区的巨轮航标灯在夜幕中次第亮起，倒映在波平如镜的冷海之上。</p>
+<p>陶渊明在《归去来兮辞》中曾写道：“善万物之得时，感吾生之行休。”在智能科技日新月异、繁华竞逐的大潮面前，身为一名浸润工程技术三十载的草堂老兵，我常常提醒自己：越是面对滚滚而来的时代浪潮，越需要一份“闲看庭前花开花落”的定力与冷静。</p>
+<p>人工智能从实验室走向市井，是大势所趋；但从市井浮华走向企业中枢，却必须脱下嬉戏的戏服，换上一身冷硬沉重的玄甲。</p>
+<p>构筑这一套 Secure Agentic AI Platform，并不是为了向外界夸耀某种惊艳绝伦的算法技巧，而是为了用最朴素、最严谨、最敬畏的工程架构规范，向世人证明：<strong>只要我们恪守最小权限、筑牢控制底座、剥离执行边界、贯穿全息审计，人工智能就绝非不可驯服的野兽，它完全可以化作安全、可信、强韧、可长久依托的企业级数字重器！</strong></p>
+<p>夜凉如水，收卷熄炉。</p>
+<p>且将此卷付诸草堂案头，静候四方同道烹茶共话，共探未来科技之坦途。</p>
+    </div>
+
+    <!-- 篇末广告展示槽位 -->
+    <div class="ad-slot-wrapper ad-bottom">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-format="autorelaxed"
+           data-ad-client="ca-pub-1156870621287175"
+           data-ad-slot="default"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <!-- 居士印押与文存小志 -->
+    <div class="postscript-card">
+      <div class="postscript-seal">
+        <span>悠</span>
+        <span>然</span>
+      </div>
+      <div class="postscript-text">
+        <h4>东篱居士 · 岁晚题识</h4>
+        <p style="margin-bottom: 0; text-indent: 0;">
+          孙希宝，一九七四年生于山东安丘，安丘一中、青岛大学校友。三十载穿行于工信浪潮与金融大工程之间。五十知天命，于赛博云山建东篱草堂，晴耕雨读，莳花烹茗，静候故友。若有故人长信或同道交流，可尺素传鸿至草堂书箱：<a href="mailto:sunxibao@gmail.com" style="color: var(--seal-red); text-decoration: underline;">sunxibao@gmail.com</a>。
+        </p>
+      </div>
+    </div>
+
+    <!-- 上一篇 / 下一篇翻卷导航 -->
+    <nav class="post-nav-row">
+      <a href="/posts/zuoren-you-qingyi" class="post-nav-item">
+        <span class="post-nav-label">← 翻阅前篇</span>
+        <span class="post-nav-title">做人一定要有情义：岁暮观电影《给阿嬷的情书》感怀</span>
+      </a>
+      <a href="/posts/zeroknowledge-e2ee-mysigal" class="post-nav-item" style="text-align: right;">
+        <span class="post-nav-label">展读后卷 →</span>
+        <span class="post-nav-title">从零构建零知识安全方舟：基于 WebCrypto 与盲中继的端到端加密通信系统实践</span>
+      </a>
+    </nav>
+
+  </article>
+
+  <!-- 快捷导航按钮 -->
+  <div class="quick-actions-bar">
+    <a href="/" class="quick-btn">🏠 返回草堂主轩</a>
+    <a href="/about" class="quick-btn">👤 关于居士生平</a>
+    <a href="/#tab-guestbook" class="quick-btn">✉️ 煮茗候友题签</a>
+    <a href="/privacy" class="quick-btn">📜 隐私合规声明</a>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="article-footer">
+    <p>
+      <a href="/">草堂门首</a> |
+      <a href="/about">关于居士</a> |
+      <a href="/privacy">隐私政策</a> |
+      <a href="/sitemap.xml">站点地图</a>
+    </p>
+    <p style="margin-top: 10px; color: var(--ink-faint);">
+      东篱草堂 · 岁次甲辰 晴耕雨读 · 域名 740808.xyz · 孙希宝 版权所有
+    </p>
+  </footer>
+
+</div>
+
+<script>
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme') || 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('dongli_theme', next);
+    } catch(e) {}
+  }
+
+  (function initTheme() {
+    try {
+      const saved = localStorage.getItem('dongli_theme');
+      if (saved) {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch(e) {}
+  })();
+</script>
+
+</body>
+</html>
